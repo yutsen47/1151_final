@@ -1,0 +1,21 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600;700&display=swap');
+
+:root {
+    --font-en: "Cinzel";
+    --font-zh: "Cactus Classical Serif";
+    --font-main: var(--font-en), var(--font-zh), serif;
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-main);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
