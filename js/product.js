@@ -1,6 +1,5 @@
 /* product.js：商品詳情頁。要放在 data.js、shared.js 之後載入 */
 (function () {
-  // 網址例如 product.html?id=8；沒帶 id 就顯示第 1 件
   const id = new URLSearchParams(location.search).get('id') || 1;
   const product = findProduct(id);
 
@@ -9,7 +8,7 @@
     return;
   }
 
-  /* ---------- 基本資料 ---------- */
+  /*基本資料*/
   document.title = product.name + '｜NOCTURNE';
   $('#pd-main-img').src = product.img;
   $('#pd-main-img').alt = product.name;
@@ -19,7 +18,6 @@
   $('#bc-category').textContent = product.catName;
   $('#bc-product').textContent = product.name;
 
-  // data.js 有 desc、specs、tags 欄位就用，沒有就顯示預設值
   $('#pd-desc').textContent = product.desc || '商品介紹準備中。';
 
   const specs = Object.entries(product.specs || {});
@@ -30,7 +28,7 @@
   $('#pd-tags').innerHTML = (product.tags || [])
     .map((t) => `<span class="pd-tag">${t}</span>`).join('');
 
-  // 目前每件商品只有一張圖；之後可在 data.js 加 images: [...]
+
   const images = product.images || [product.img];
   $('#pd-thumbs').innerHTML = images
     .map((src) => `<img class="pd-thumb" src="${src}" alt="">`).join('');
@@ -38,7 +36,7 @@
     if (e.target.matches('.pd-thumb')) $('#pd-main-img').src = e.target.src;
   });
 
-  /* ---------- 數量、購物車、收藏 ---------- */
+  /*數量、購物車、追蹤*/
   const qtyInput = $('#pd-qty');
   const setQty = (n) => (qtyInput.value = Math.min(99, Math.max(1, Math.floor(n) || 1)));
 
@@ -59,7 +57,7 @@
   });
   paintWish();
 
-  /* ---------- 評價 ---------- */
+  /*評價*/
   const reviewKey = 'reviews_' + product.id;
   let picked = 0;
 
@@ -132,7 +130,7 @@
 
   renderReviews();
 
-  /* ---------- 庫存與同類商品 ---------- */
+  /*庫存與同類商品*/
   $('#pd-stock').textContent = product.stock === 0 ? '已售完' : '庫存充足';
   $('#pd-add-cart').disabled = product.stock === 0;
 

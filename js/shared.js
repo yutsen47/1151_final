@@ -1,6 +1,6 @@
-/* shared.js：各頁共用（提示、購物車、登入、商品卡片）。要放在 data.js 之後載入 */
+/* shared.js：各頁共用（提示、購物車、登入、商品卡片）。*/
 
-/* ---------- 工具 ---------- */
+/*工具*/
 const $ = (sel) => document.querySelector(sel);
 
 const store = {
@@ -21,7 +21,7 @@ function escapeHTML(text) {
 const toNumber = (price) => Number(String(price).replace(/\D/g, ''));
 const formatPrice = (n) => 'NT$ ' + n.toLocaleString('en-US');
 
-/* ---------- 商品資料 ---------- */
+/* 商品資料*/
 function getAllProducts() {
   return CATEGORIES.flatMap((cat) =>
     cat.subs.flatMap((sub) =>
@@ -31,7 +31,7 @@ function getAllProducts() {
 }
 const findProduct = (id) => getAllProducts().find((p) => p.id === Number(id));
 
-/* ---------- 提示訊息 ---------- */
+/*提示訊息*/
 let toastTimer;
 function showToast(message, isError = false) {
   const toast = $('#toast');
@@ -42,7 +42,7 @@ function showToast(message, isError = false) {
   toastTimer = setTimeout(() => (toast.className = ''), 2000);
 }
 
-/* ---------- 購物車 ---------- */
+/*購物車*/
 const getCart = () => store.get('cart', []);
 
 function saveCart(cart) {
@@ -135,7 +135,7 @@ function initCart() {
   renderCart();
 }
 
-/* ---------- 登入（示範版：只記暱稱，不處理密碼） ---------- */
+/*登入*/
 function renderAuth() {
   const name = store.get('user', null);
   if ($('#auth-btn')) $('#auth-btn').style.display = name ? 'none' : '';
@@ -157,7 +157,7 @@ function initAuth() {
   renderAuth();
 }
 
-/* ---------- 商品卡片 ---------- */
+/*商品卡片*/
 function createCard(product) {
   const card = document.createElement('div');
   card.className = 'card';
