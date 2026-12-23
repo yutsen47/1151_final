@@ -1,12 +1,800 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW" class="nocturne">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首頁｜NOCTURNE Gothic Atelier</title>
+  <meta name="description" content="NOCTURNE 哥德風格飾品。探索戒指、項鍊、耳環、胸針、皮帶扣、鼻環與髮飾。">
+  <link rel="icon" href="image/L01.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-    
+<body class="home">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-btn menu-toggle" type="button" aria-label="開啟選單" aria-controls="nav" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="NOCTURNE 首頁">
+        <img src="image/L01.png" width="48" height="48" alt="">
+      </a>
+      <nav id="nav" aria-label="主選單">
+        <a href="new/new.html">新品上市</a>
+        <details class="nav-drop">
+          <summary>所有商品 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="products/product_v.html?category=all">查看全部</a>
+            <a href="products/product_v.html?category=R">戒指</a>
+            <a href="products/product_v.html?category=N">項鍊</a>
+            <a href="products/product_v.html?category=E">耳環</a>
+            <a href="products/product_v.html?category=B">胸針</a>
+            <a href="products/product_v.html?category=BK">皮帶扣</a>
+            <a href="products/product_v.html?category=NR">鼻環</a>
+            <a href="products/product_v.html?category=H">髮飾</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>購物指南 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="guide/shipping.html">配送方式</a>
+            <a href="guide/returns.html">退換貨政策</a>
+            <a href="guide/size.html">尺寸指南</a>
+            <a href="guide/faq.html">常見問題</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>關於我們 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="about/aboutus.html">品牌故事</a>
+            <a href="about/workshop.html">品牌工坊</a>
+            <a href="about/contact.html">聯絡我們</a>
+            <a href="about/careers.html">人才招募</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-actions">
+        <a class="member-link" href="member/member.html" aria-label="會員登入">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="4"/>
+            <path d="M4 21v-1.2a8 6 0 0 1 16 0V21"/>
+          </svg>
+          <span id="member-label">會員登入</span>
+        </a>
+        <button class="icon-btn" type="button" id="search-open" aria-label="搜尋商品" aria-haspopup="dialog" aria-controls="product-search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <a class="icon-btn" href="cart/cart.html" aria-label="購物車">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5L7 15h12l2.5-9H5M7 15l-1 3h13"/><circle cx="8" cy="21" r=".9"/><circle cx="18" cy="21" r=".9"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 商品搜尋 -->
+  <dialog id="product-search" aria-labelledby="search-title">
+    <div class="search-head">
+      <div class="search-title-row">
+        <h2 id="search-title">搜尋商品</h2>
+        <span lang="en" aria-hidden="true">Search</span>
+        <button class="icon-btn" id="search-close" type="button" aria-label="關閉搜尋">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <form role="search" class="search-field">
+        <button class="icon-btn" type="submit" aria-label="查看搜尋結果">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <label for="search-word" class="sr-only">商品名稱、編號、分類或材質</label>
+        <input id="search-word" type="search" enterkeyhint="search" placeholder="搜尋品名、編號或材質"
+               autocomplete="off" maxlength="80" spellcheck="false" aria-controls="search-list" autofocus>
+        <button class="icon-btn" id="search-clear" type="button" aria-label="清除輸入" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="search-types" role="group" aria-label="依商品分類篩選">
+        <button type="button" value="" aria-pressed="true">全部</button>
+        <button type="button" value="R" aria-pressed="false">戒指</button>
+        <button type="button" value="N" aria-pressed="false">項鍊</button>
+        <button type="button" value="E" aria-pressed="false">耳環</button>
+        <button type="button" value="B" aria-pressed="false">胸針</button>
+        <button type="button" value="BK" aria-pressed="false">皮帶扣</button>
+        <button type="button" value="NR" aria-pressed="false">鼻環</button>
+        <button type="button" value="H" aria-pressed="false">髮飾</button>
+      </div>
+      <div class="search-summary">
+        <p id="search-count" role="status" aria-atomic="true"></p>
+        <button id="search-reset" type="button" hidden>清除條件</button>
+      </div>
+    </div>
+    <div class="search-scroll">
+      <ul id="search-list" aria-label="商品搜尋結果"></ul>
+      <div class="search-empty" hidden>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <h3>找不到符合的商品</h3>
+        <p>換個詞試試，或清除條件再找一次。</p>
+      </div>
+    </div>
+    <template id="search-item">
+      <li>
+        <a class="search-hit">
+          <img alt="" width="84" height="105" loading="lazy" decoding="async">
+          <span class="hit-info">
+            <span class="hit-meta"><span class="hit-code"></span><span class="hit-tag"></span></span>
+            <span class="hit-name"></span>
+            <span class="hit-material"></span>
+            <span class="hit-price"></span>
+          </span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        </a>
+      </li>
+    </template>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" aria-label="NOCTURNE Gothic Atelier">
+      <div class="hero-content">
+        <div class="crest" aria-hidden="true"><i></i></div>
+        <h1 class="signature">
+          <img src="image/nocturne.svg" width="578" height="102" alt="NOCTURNE">
+          <span>Gothic Atelier</span>
+        </h1>
+        <p>哥德銀飾與手工配件</p>
+        <a class="btn primary" href="#collections">探索系列 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+      </div>
+      <div class="hero-bar">
+        <div class="ad-label">
+          <button id="ad-toggle" class="icon-btn" type="button" aria-label="暫停輪播"></button>
+          <div class="ad-info">
+            <span class="ad-series" lang="en">The Nocturne Collection</span>
+            <a class="ad-name" href="products/product_d.html?id=B01">夜翼・銀蝠胸針</a>
+          </div>
+        </div>
+        <a class="join-link" href="member/register.html">
+          立即加入會員
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 新品上市 -->
+    <section class="wrap new-section" id="new" aria-label="新品上市">
+      <div class="heading">
+        <h2 class="section-title">新品上市</h2>
+        <p class="kicker" lang="en">New Arrivals</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <a class="view-all" href="new/new.html">查看全部 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="slider" id="arrivals" tabindex="0" aria-label="新品清單，可左右滑動">
+        <a class="product-card" data-id="R01" href="products/product_d.html?id=R01">
+          <div class="product-photo">
+            <img src="image/Rings/R01.png" width="302" height="378" alt="血誓・石榴石戒指" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>血誓・石榴石戒指</h3>
+            <p>925 純銀・石榴石</p>
+            <span class="price">NT$ 2,480</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="B01" href="products/product_d.html?id=B01">
+          <div class="product-photo">
+            <img src="image/Brooches/B01.png" width="302" height="378" alt="夜翼・銀蝠胸針" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>夜翼・銀蝠胸針</h3>
+            <p>925 純銀</p>
+            <span class="price">NT$ 1,680</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="N01" href="products/product_d.html?id=N01">
+          <div class="product-photo">
+            <img src="image/Necklaces/N01.png" width="302" height="378" alt="黑曜荊棘・十字項鍊" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>黑曜荊棘・十字項鍊</h3>
+            <p>925 純銀・黑瑪瑙</p>
+            <span class="price">NT$ 3,280</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="E01" href="products/product_d.html?id=E01">
+          <div class="product-photo">
+            <img src="image/Earrings/E01.png" width="302" height="378" alt="暮紫・薔薇耳飾" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>暮紫・薔薇耳飾</h3>
+            <p>925 純銀・紫水晶</p>
+            <span class="price">NT$ 2,180</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="BK01" href="products/product_d.html?id=BK01">
+          <div class="product-photo">
+            <img src="image/Belt%20Buckles/BK01.png" width="302" height="378" alt="薔薇祭壇・雕花皮帶扣" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>薔薇祭壇・雕花皮帶扣</h3>
+            <p>黃銅（古銀處理）</p>
+            <span class="price">NT$ 1,980</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="H01" href="products/product_d.html?id=H01">
+          <div class="product-photo">
+            <img src="image/Hair%20Accessories/H01.png" width="302" height="378" alt="薔薇祭壇・雕花髮梳" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>薔薇祭壇・雕花髮梳</h3>
+            <p>合金（古銅處理）</p>
+            <span class="price">NT$ 1,480</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="NR01" href="products/product_d.html?id=NR01">
+          <div class="product-photo">
+            <img src="image/Nose%20Rings/NR01.png" width="302" height="378" alt="暗夜・石榴石鼻釘" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>暗夜・石榴石鼻釘</h3>
+            <p>植入級鈦・石榴石 <span class="spec">20G / 6mm</span></p>
+            <span class="price">NT$ 580</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="R04" href="products/product_d.html?id=R04">
+          <div class="product-photo">
+            <img src="image/Rings/R04.png" width="302" height="378" alt="渡鴉・雕刻戒指" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>渡鴉・雕刻戒指</h3>
+            <p>925 純銀・無寶石</p>
+            <span class="price">NT$ 2,080</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="E03" href="products/product_d.html?id=E03">
+          <div class="product-photo">
+            <img src="image/Earrings/E03.png" width="302" height="378" alt="荊棘・耳骨夾（單只）" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>荊棘・耳骨夾（單只）</h3>
+            <p>925 純銀</p>
+            <span class="price">NT$ 880</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="N03" href="products/product_d.html?id=N03">
+          <div class="product-photo">
+            <img src="image/Necklaces/N03.png" width="302" height="378" alt="夜蝠・展翼項鍊" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>夜蝠・展翼項鍊</h3>
+            <p>925 純銀</p>
+            <span class="price">NT$ 2,180</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="H05" href="products/product_d.html?id=H05">
+          <div class="product-photo">
+            <img src="image/Hair%20Accessories/H05.png" width="302" height="378" alt="暗十字・長版髮夾組（2 入）" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>暗十字・長版髮夾組（2 入）</h3>
+            <p>316L 醫療鋼</p>
+            <span class="price">NT$ 880</span>
+          </div>
+        </a>
+        <a class="product-card" data-id="NR04" href="products/product_d.html?id=NR04">
+          <div class="product-photo">
+            <img src="image/Nose%20Rings/NR04.png" width="302" height="378" alt="免穿孔・夾式鼻環" loading="lazy">
+            <span class="badge" lang="en">NEW</span>
+          </div>
+          <div class="product-info">
+            <h3>免穿孔・夾式鼻環</h3>
+            <p>合金 <span class="spec">一體式夾環</span></p>
+            <span class="price">NT$ 380</span>
+          </div>
+        </a>
+      </div>
+      <div class="slider-controls">
+        <button class="circle" type="button" aria-label="上一組新品" id="prev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m6 6-6-6 6-6"/></svg></button>
+        <div id="dots" role="group" aria-label="新品頁次"></div>
+        <button class="circle" type="button" aria-label="下一組新品" id="next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 探索系列 -->
+    <section class="wrap home-section" id="collections">
+      <div class="heading">
+        <h2 class="section-title">探索系列</h2>
+        <p class="kicker" lang="en">Collections</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="collections-grid">
+        <a class="collection" href="products/product_v.html?category=R">
+          <img src="image/Collections/C01.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>戒指</h3>
+            <span lang="en">Rings</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=N">
+          <img src="image/Collections/C02.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>項鍊</h3>
+            <span lang="en">Necklaces</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=E">
+          <img src="image/Collections/C03.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>耳環</h3>
+            <span lang="en">Earrings</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=B">
+          <img src="image/Collections/C04.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>胸針</h3>
+            <span lang="en">Brooches</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=BK">
+          <img src="image/Collections/C05.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>皮帶扣</h3>
+            <span lang="en">Belt Buckles</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=NR">
+          <img src="image/Collections/C06.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>鼻環</h3>
+            <span lang="en">Nose Rings</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+        <a class="collection" href="products/product_v.html?category=H">
+          <img src="image/Collections/C07.png" width="1122" height="1402" alt="" loading="lazy">
+          <div class="collection-label">
+            <h3>髮飾</h3>
+            <span lang="en">Hair Accessories</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section id="story" class="wrap home-section story">
+      <div class="atelier-photo">
+        <img src="image/HM01.png" alt="工匠以手持刻刀在銀戒表面刻出花紋" width="592" height="668" loading="lazy">
+      </div>
+      <div class="atelier-copy">
+        <p class="kicker" lang="en">Our Atelier</p>
+        <h2 class="section-title">戒指上的小窗</h2>
+        <p>把「血誓」轉到側面看看。石榴石的兩旁，各有一扇四瓣花形的小窗。這個圖案來自哥德教堂的窗花。</p>
+        <p>刻完花紋，我們只磨亮凸起的銀邊，讓凹處留著深色。這樣一來，細細的花瓣在戒臂上也看得清楚。</p>
+        <ul id="craft">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 23 12 12 22 1 12Z M8 12l4-4 4 4-4 4Z"/></svg>925 純銀</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 18 2-5L17 2q1-1 2 0l2 2q1 1 0 2L10 17l-6 1ZM15 4l4 4M6 13l4 4M3 22h18"/></svg>手工雕刻</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4Z"/><circle cx="8" cy="8" r="1.6"/><path d="m11 13 3-3m0 6 3-3"/></svg>做舊處理</li>
+        </ul>
+        <a class="btn outline" href="about/aboutus.html">讀品牌故事</a>
+      </div>
+    </section>
+
+    <!-- 評價 -->
+    <section class="wrap home-section" id="reviews" aria-label="配戴心得，示範評價">
+      <div class="heading">
+        <h2 class="section-title">配戴心得</h2>
+        <p class="kicker" lang="en">Reviews</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <blockquote>在家裡看這顆石榴石，顏色深到快變黑了。走到窗邊才看得出來是酒紅色。</blockquote>
+          <p class="stars" aria-label="五星評價">★★★★★</p>
+          <figcaption>林小姐 ・ 示範評價<br>血誓・石榴石戒指</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>本來想配黑襯衫，結果最常戴的時候是穿白 T 出門。</blockquote>
+          <p class="stars" aria-label="五星評價">★★★★★</p>
+          <figcaption>陳先生 ・ 示範評價<br>黑曜荊棘・十字項鍊</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>頭髮放下來會把上面的玫瑰遮住，有點可惜。戴這副的時候我都會把頭髮勾到耳後。</blockquote>
+          <p class="stars" aria-label="五星評價">★★★★★</p>
+          <figcaption>葉小姐 ・ 示範評價<br>暮紫・薔薇耳飾</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 訂閱功能 -->
+    <section class="newsletter" id="letter">
+      <p class="kicker" lang="en">The Nocturne Letter</p>
+      <h2 class="section-title">訂閱電子報，<wbr>首購享 9 折</h2>
+      <p>新品上架前，我們會先寄照片和發售時間給你。</p>
+      <div id="subscribe">
+        <label class="sr-only" for="email">電子郵件地址</label>
+        <input type="email" id="email" placeholder="電子郵件地址" disabled>
+        <button type="button" disabled>暫未開放</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-body">
+      <div class="footer-intro">
+        <a class="signature" href="index.html" aria-label="NOCTURNE 首頁">
+          <img src="image/nocturne.svg" width="578" height="102" alt="NOCTURNE">
+          <span>Gothic Atelier</span>
+        </a>
+        <p>哥德銀飾與配件<br>材質與尺寸請見各款商品說明。</p>
+        <div class="social" role="group" aria-label="社群平台">
+          <a class="social-link" href="https://www.instagram.com/nocturnegothic925/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（另開視窗）" title="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.2"/>
+              <circle cx="12" cy="12" r="4.6"/>
+              <circle cx="17.7" cy="6.4" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/profile.php?id=61597895487899" target="_blank" rel="noopener noreferrer" aria-label="Facebook（另開視窗）" title="Facebook">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.8 22v-9h3.1l.5-3.6h-3.6V7c0-1.1.3-1.9 1.8-1.9h2V2a23 23 0 0 0-2.9-.2C11.8 1.8 10 3.5 10 6.7v2.7H6.8V13H10v9z"/>
+            </svg>
+          </a>
+          <button class="social-link" id="line-button" type="button" aria-label="LINE 尚未開放" title="LINE 尚未開放">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 10.5c0-4.4-4.5-8-10-8s-10 3.6-10 8c0 4 3.6 7.3 8.3 7.9.7.1.9.4.8 1.1l-.4 1.9c-.1.5.2.7.7.5 2.1-.8 6.4-4.1 8.2-6.1 1.6-1.7 2.4-3.3 2.4-5.3z"/>
+              <path d="M6.1 8.9v3.4h1.8m1.4-3.4v3.4m1.6 0V8.9l2.5 3.4V8.9m4.3 0h-2.4v3.4h2.4m-2.3-1.7h2" stroke-width="1.05"/>
+            </svg>
+          </button>
+          <a class="social-link" href="https://pin.it/6ezRPlNZI" target="_blank" rel="noopener noreferrer" aria-label="Pinterest（另開視窗）" title="Pinterest">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.7"/>
+              <path d="M8.2 20.7c1-2.4 1.7-5.4 2.3-8-.8-2.5.2-4.1 1.6-4.1 2 0 1 2.7.4 4.6-.5 1.8 1.9 2.7 3.4 1.2 1.6-1.6 2-5.6-.6-7.1-3.5-2.1-8.6 0-8.6 4.2 0 1.3.4 2.2 1.1 2.9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <nav aria-label="購物指南">
+        <h2>購物指南</h2>
+        <a href="guide/shipping.html">配送方式</a>
+        <a href="guide/returns.html">退換貨政策</a>
+        <a href="guide/size.html">尺寸指南</a>
+        <a href="guide/faq.html">常見問題</a>
+      </nav>
+      <nav aria-label="關於我們">
+        <h2>關於我們</h2>
+        <a href="about/aboutus.html">品牌故事</a>
+        <a href="about/workshop.html">品牌工坊</a>
+        <a href="about/contact.html">聯絡我們</a>
+        <a href="about/careers.html">人才招募</a>
+      </nav>
+      <div class="contact">
+        <h2>客服資訊</h2>
+        <p>週一至週五 11:00–18:00（台灣時間）</p>
+        <a href="mailto:nocturnegothic925@gmail.com">nocturnegothic925@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 NOCTURNE Gothic Atelier　課程展示網站</small>
+      <div class="payments" aria-label="付款方式">
+        <span>VISA</span><span>◉◉&nbsp; Mastercard</span><span>LINE Pay</span><span>◇&nbsp; 貨到付款</span>
+      </div>
+    </div>
+  </footer>
+
+  <p id="toast" role="status"></p>
+
+  <script>
+    // 手機選單與下拉選單
+    const nav = document.getElementById("nav");
+    const toggle = document.querySelector(".menu-toggle");
+    const drops = document.querySelectorAll(".nav-drop");
+    function closeMenu() {
+      for (let i = 0; i < drops.length; i++) {
+        drops[i].open = false;
+      }
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "開啟選單");
+    }
+    toggle.addEventListener("click", () => {
+      if (nav.classList.contains("is-open")) return closeMenu();
+      nav.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "關閉選單");
+    });
+    drops.forEach(drop => {
+      drop.addEventListener("toggle", () => {
+        if (drop.open) drops.forEach(other => {
+          if (other !== drop) other.open = false;
+        });
+      });
+    });
+    document.addEventListener("click", event => {
+      if (toggle.contains(event.target)) return;
+      if (!nav.contains(event.target) || event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+    nav.addEventListener("focusout", event => {
+      if (event.relatedTarget && !nav.contains(event.relatedTarget) && !toggle.contains(event.relatedTarget)) closeMenu();
+    });
+  </script>
+
+  <script>
+    function setupProductSearch() {
+      const dialog = document.getElementById("product-search");
+      const input = document.getElementById("search-word");
+      const list = document.getElementById("search-list");
+      const template = document.getElementById("search-item");
+      const count = document.getElementById("search-count");
+      const clear = document.getElementById("search-clear");
+      const reset = document.getElementById("search-reset");
+      const types = dialog.querySelectorAll(".search-types button");
+      let selected = ""; // 空字串表示全部分類
+
+      // 圖片目錄用商品編號的英文前綴查找。
+      const groups = {
+        R:  { name: "戒指", folder: "Rings" },
+        N:  { name: "項鍊", folder: "Necklaces" },
+        E:  { name: "耳環", folder: "Earrings" },
+        B:  { name: "胸針", folder: "Brooches" },
+        BK: { name: "皮帶扣", folder: "Belt Buckles" },
+        NR: { name: "鼻環", folder: "Nose Rings" },
+        H:  { name: "髮飾", folder: "Hair Accessories" }
+      };
+
+      // 前 12 筆與首頁新品順序相同。
+      const products = [
+        { id: "R01", name: "血誓・石榴石戒指", material: "925 純銀・石榴石", price: 2480, tag: "NEW" },
+        { id: "B01", name: "夜翼・銀蝠胸針", material: "925 純銀", price: 1680, tag: "NEW" },
+        { id: "N01", name: "黑曜荊棘・十字項鍊", material: "925 純銀・黑瑪瑙", price: 3280, tag: "NEW" },
+        { id: "E01", name: "暮紫・薔薇耳飾", material: "925 純銀・紫水晶", price: 2180, tag: "NEW" },
+        { id: "BK01", name: "薔薇祭壇・雕花皮帶扣", material: "黃銅（古銀處理）", price: 1980, tag: "NEW" },
+        { id: "H01", name: "薔薇祭壇・雕花髮梳", material: "合金（古銅處理）", price: 1480, tag: "NEW" },
+        { id: "NR01", name: "暗夜・石榴石鼻釘", material: "植入級鈦・石榴石", price: 580, tag: "NEW", spec: "20G / 6mm" },
+        { id: "R04", name: "渡鴉・雕刻戒指", material: "925 純銀・無寶石", price: 2080, tag: "NEW" },
+        { id: "E03", name: "荊棘・耳骨夾（單只）", material: "925 純銀", price: 880, tag: "NEW" },
+        { id: "N03", name: "夜蝠・展翼項鍊", material: "925 純銀", price: 2180, tag: "NEW" },
+        { id: "H05", name: "暗十字・長版髮夾組（2 入）", material: "316L 醫療鋼", price: 880, tag: "NEW" },
+        { id: "NR04", name: "免穿孔・夾式鼻環", material: "合金", price: 380, tag: "NEW", spec: "一體式夾環" },
+        { id: "R02", name: "夜幕・黑瑪瑙印戒", material: "925 純銀・黑瑪瑙", price: 2280, tag: "限量" },
+        { id: "R03", name: "聖堂・紫水晶戒指", material: "925 純銀・紫水晶", price: 2680, tag: "售完" },
+        { id: "R05", name: "薔薇祭壇・石榴石戒指", material: "925 純銀・石榴石", price: 2980, tag: "限量" },
+        { id: "R06", name: "弦月・浮雕戒指", material: "925 純銀・無寶石", price: 1880, tag: "" },
+        { id: "R07", name: "王徽・古銀印戒", material: "合金・無寶石", price: 980, tag: "" },
+        { id: "N02", name: "血淚・石榴石墜鍊", material: "925 純銀・石榴石", price: 2680, tag: "限量" },
+        { id: "N04", name: "聖堂・哥德拱門項鍊", material: "925 純銀・紫水晶", price: 2880, tag: "" },
+        { id: "N05", name: "荊棘・纏繞頸鍊", material: "316L 醫療鋼", price: 1380, tag: "" },
+        { id: "E02", name: "血滴・石榴石垂墜耳環", material: "925 純銀・石榴石", price: 1980, tag: "" },
+        { id: "E04", name: "聖十字・長版耳鍊", material: "925 純銀・黑瑪瑙", price: 1880, tag: "限量" },
+        { id: "E05", name: "月影・彎月耳環", material: "925 純銀", price: 1280, tag: "" },
+        { id: "B02", name: "荊棘・薔薇胸針", material: "925 純銀・石榴石", price: 1880, tag: "限量" },
+        { id: "B03", name: "渡鴉・羽翼胸針", material: "合金・無寶石", price: 880, tag: "" },
+        { id: "BK02", name: "夜蝠・展翼皮帶扣", material: "合金", price: 1480, tag: "" },
+        { id: "BK03", name: "荊棘十字・方形皮帶扣", material: "316L 不鏽鋼", price: 1680, tag: "限量" },
+        { id: "NR02", name: "荊棘・開口鼻環", material: "316L 醫療鋼", price: 480, tag: "限量", spec: "20G / 8mm" },
+        { id: "NR03", name: "新月・鼻環", material: "植入級鈦", price: 680, tag: "售完", spec: "20G / 8mm" },
+        { id: "H02", name: "荊棘・王冠髮箍", material: "合金・無寶石", price: 1680, tag: "限量" },
+        { id: "H03", name: "夜蝠・展翼髮夾", material: "合金", price: 780, tag: "" },
+        { id: "H04", name: "血淚・石榴石髮簪", material: "925 純銀・石榴石", price: 1980, tag: "" },
+        { id: "H06", name: "蕾絲・薔薇髮帶", material: "布料・合金配件", price: 980, tag: "售完" }
+      ];
+
+      // 同時接受「項鏈」和「項鍊」。
+      function clean(text) {
+        return text.normalize("NFKC").toLowerCase()
+          .replace(/鏈/g, "鍊").replace(/銹/g, "鏽")
+          .replace(/[\s・·，,、()／/_-]/g, "");
+      }
+
+      // 初次開啟才建立商品列。
+      function buildList() {
+        for (const product of products) {
+          const type = product.id.slice(0, -2);
+          const group = groups[type];
+          const row = template.content.querySelector("li").cloneNode(true);
+          const material = product.spec ? product.material + " · " + product.spec : product.material;
+
+          row.querySelector("a").href = "products/product_d.html?id=" + product.id;
+          row.querySelector("img").src = "image/" + group.folder + "/" + product.id + ".png";
+          row.querySelector(".hit-code").textContent = product.id;
+          row.querySelector(".hit-name").textContent = product.name;
+          row.querySelector(".hit-material").textContent = material;
+          row.querySelector(".hit-price").textContent = "NT$ " + product.price.toLocaleString("en-US");
+          row.querySelector(".hit-tag").textContent = product.tag;
+          if (product.tag === "售完") row.classList.add("sold-out");
+
+          row.dataset.type = type;
+          row.dataset.code = product.id.toLowerCase();
+          const label = product.tag === "NEW" ? "新品上市 NEW" : product.tag;
+          row.dataset.english = clean(group.folder);
+          row.dataset.keywords = [group.name, product.name, material, label]
+            .map(clean).join(" ");
+          list.appendChild(row);
+        }
+      }
+
+      // 用空格分開的詞必須同時符合。
+      function filterList() {
+        const words = input.value.trim().split(/\s+/).map(clean).filter(word => word !== "");
+        const phrase = clean(input.value);
+        let total = 0;
+        for (const row of list.children) {
+          const rightType = !selected || row.dataset.type === selected;
+          // 整個英文分類可含空格，單獨搜尋 ring 只會找到戒指。
+          const englishMatch = phrase.length > 2 && row.dataset.english.startsWith(phrase);
+          const matches = englishMatch || words.every(word => {
+            const prefix = word.toUpperCase();
+            if (groups[prefix]) return row.dataset.type === prefix;
+            // 編號從頭比對，避免輸入 R01 時也找到 NR01。
+            if (/^[a-z]{1,2}\d{1,2}$/.test(word)) return row.dataset.code.startsWith(word);
+            return row.dataset.english.startsWith(word) || row.dataset.keywords.includes(word);
+          });
+          row.hidden = !(rightType && matches);
+          if (!row.hidden) total++;
+        }
+        for (const button of types) {
+          button.setAttribute("aria-pressed", button.value === selected);
+        }
+        clear.hidden = !input.value;
+        reset.hidden = !selected && !input.value;
+        count.textContent = (reset.hidden ? "全部商品" : "搜尋結果") + " · " + total + " 件";
+        dialog.querySelector(".search-empty").hidden = total !== 0;
+        dialog.querySelector(".search-scroll").scrollTop = 0;
+      }
+
+      document.getElementById("search-open").addEventListener("click", () => {
+        closeMenu();
+        if (!list.children.length) buildList();
+        dialog.showModal();
+        filterList();
+        input.focus();
+      });
+      document.getElementById("search-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) {
+          dialog.close();
+        }
+      });
+      dialog.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !event.isComposing) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      for (const button of types) {
+        button.addEventListener("click", () => {
+          selected = button.value;
+          filterList();
+        });
+      }
+      input.addEventListener("input", event => {
+        if (!event.isComposing) filterList();
+      });
+      input.addEventListener("compositionend", filterList);
+      function clearWord() {
+        input.value = "";
+        filterList();
+        input.focus();
+      }
+      clear.addEventListener("click", clearWord);
+      reset.addEventListener("click", () => {
+        selected = "";
+        clearWord();
+      });
+      dialog.querySelector("form").addEventListener("submit", event => {
+        event.preventDefault();
+        filterList();
+        const first = list.querySelector("li:not([hidden]) a");
+        if (first) first.focus();
+        else input.focus();
+      });
+    }
+    setupProductSearch();
+  </script>
+
+  <script>
+    // 品名和連結從同一張卡片取得，輪播時同步切換。
+    function setupAd() {
+      const cards = document.querySelectorAll("#arrivals .product-card");
+      const adName = document.querySelector(".ad-name");
+      const control = document.getElementById("ad-toggle");
+      const order = [1, 0, 2, 3];  // B01、R01、N01、E01
+      let current = 0;
+      let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function updateAd() {
+        const card = cards[order[current]];
+        adName.textContent = card.querySelector("h3").textContent;
+        adName.setAttribute("href", card.getAttribute("href"));
+      }
+
+      function updateControl() {
+        control.classList.toggle("paused", paused);
+        control.setAttribute("aria-label", paused ? "播放輪播" : "暫停輪播");
+      }
+      updateAd();
+      updateControl();
+      control.onclick = function () {
+        paused = !paused;
+        updateControl();
+      };
+      setInterval(function () {
+        if (paused || document.hidden || adName.matches(":hover, :focus")) return;
+        current = (current + 1) % order.length;
+        updateAd();
+      }, 5500);
+    }
+    setupAd();
+    setupSlider();
+
+    // 新品：由卡片實際寬度推算一頁的張數，手機也可以直接滑動。
+    function setupSlider() {
+      const track = document.querySelector("#arrivals");
+      const dots = document.querySelector("#dots");
+      const prev = document.querySelector("#prev");
+      const next = document.querySelector("#next");
+      let pageWidth, pages, current;
+
+      function sync() {
+        current = Math.round(track.scrollLeft / pageWidth);
+        prev.disabled = current === 0;
+        next.disabled = current >= pages - 1;
+        Array.from(dots.children).forEach((dot, index) => {
+          if (index === current) dot.setAttribute("aria-current", "page");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+      function jump(index) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({ left: index * pageWidth, behavior: reduced ? "instant" : "smooth" });
+      }
+      function measure() {
+        const gap = parseFloat(getComputedStyle(track).columnGap);
+        pageWidth = track.clientWidth + gap;
+        pages = Math.round((track.scrollWidth + gap) / pageWidth);
+        dots.replaceChildren();
+        for (let i = 0; i < pages; i++) {
+          const dot = document.createElement("button");
+          dot.setAttribute("aria-label", "第 " + (i + 1) + " 組新品");
+          dot.addEventListener("click", () => jump(i));
+          dots.append(dot);
+        }
+        sync();
+      }
+      measure();
+      window.addEventListener("resize", measure);
+      track.addEventListener("scroll", sync);
+      prev.addEventListener("click", () => jump(current - 1));
+      next.addEventListener("click", () => jump(current + 1));
+    }
+  </script>
+
+  <script>
+    const lineButton = document.getElementById("line-button");
+    const toast = document.getElementById("toast");
+    let lineTimer;
+    lineButton.onclick = function () {
+      clearTimeout(lineTimer);
+      toast.textContent = "LINE 尚未開放";
+      lineTimer = setTimeout(function () {
+        toast.textContent = "";
+      }, 2600);
+    };
+  </script>
 </body>
 </html>

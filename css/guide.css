@@ -1,0 +1,270 @@
+/* 購物指南 */
+.nocturne .guide-hero, .nocturne .guide-help {
+  text-align: center;
+  background: #09080a url("../image/BG02.png") center/cover;
+}
+.nocturne .guide-hero {
+  padding: 46px 20px 54px;
+}
+.nocturne .guide-path {
+  color: var(--muted);
+  font-size: .875rem;
+  letter-spacing: .08em;
+  margin-bottom: 16px;
+}
+.nocturne .guide-path a:hover {
+  color: white;
+}
+.nocturne .guide-hero .heading {
+  margin: 0;
+}
+.nocturne .guide-hero .kicker {
+  margin-top: 6px;
+}
+.nocturne .guide-hero .ornament {
+  margin-top: 18px;
+}
+.nocturne .guide-nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px,6vw,92px);
+  background: #111014;
+  border-block: 1px solid #29272b;
+}
+.nocturne .guide-nav a {
+  padding: 18px 4px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  border-bottom: 2px solid transparent;
+}
+.nocturne .guide-nav a:hover, .nocturne .guide-nav [aria-current] {
+  color: var(--paper);
+  border-bottom-color: #b64053;
+}
+.nocturne .guide-body {
+  width: min(840px, 100% - 2 * var(--gutter));
+  margin: clamp(48px,6vw,88px) auto 100px;
+}
+.nocturne .guide-body section + section {
+  margin-top: 72px;
+}
+.nocturne .guide h2 {
+  font: clamp(1.55rem,2.2vw,2rem)/1.45 var(--font-main);
+  margin-bottom: 20px;
+  letter-spacing: .05em;
+}
+.nocturne .guide-body p {
+  line-height: 1.95;
+  color: #cac6c6;
+}
+.nocturne .guide-body p + p:not(.note) {
+  margin-top: .75rem;
+}
+.nocturne .guide-body h3 {
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin: 30px 0 10px;
+}
+.nocturne .guide-body a {
+  overflow-wrap: anywhere;
+  color: #e7b2bc;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.nocturne .guide-body a:hover {
+  color: white;
+}
+.nocturne .text-link {
+  display: inline-block;
+  margin-top: 18px;
+}
+.nocturne .guide .note {
+  color: #a8a4aa;
+  font-size: .875rem;
+  margin-top: 18px;
+}
+.nocturne .guide-help {
+  padding: 60px var(--gutter);
+}
+.nocturne .guide-help h2 {
+  margin-bottom: 6px;
+}
+.nocturne .guide-help p {
+  color: #cec7ca;
+  margin-bottom: 24px;
+}
+.nocturne .guide table {
+  width: 100%;
+  margin-top: 26px;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.nocturne .guide thead {
+  background: #211e23;
+}
+.nocturne .guide th, .nocturne .guide td {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.nocturne .guide td {
+  color: #cec8ca;
+}
+.nocturne .guide tbody .match {
+  background: #5e1c2a;
+}
+.nocturne .match > td {
+  color: white;
+}
+.nocturne .steps {
+  padding: 0 0 0 28px;
+  margin-top: 32px;
+}
+.nocturne .steps li {
+  padding-left: 10px;
+}
+.nocturne .steps li::marker {
+  color: #d68c9a;
+  font: 1.25rem var(--font-main);
+}
+.nocturne .sizer {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  padding: 24px;
+  background: var(--surface);
+  margin: 24px 0;
+}
+.nocturne .sizer input, .nocturne .sizer select {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid #787378;
+  border-radius: 3px;
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+.nocturne .sizer label {
+  min-width: 0;
+}
+.nocturne .sizer select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, #ccc 50%),linear-gradient(-45deg, transparent 50%, #ccc 50%);
+  background-position: right 18px center, right 12px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.nocturne .sizer output {
+  grid-column: 1 / -1;
+  color: #e9ccd1;
+}
+.nocturne .sizer output:empty {
+  display: none;
+}
+.nocturne .guide-body details {
+  border-bottom: 1px solid var(--line);
+}
+.nocturne .guide-body details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.nocturne .guide-body summary {
+  padding: 21px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 1.1rem;
+}
+.nocturne .guide-body summary::after {
+  content: "+";
+  font: 1.6rem var(--font-main);
+}
+.nocturne .guide-body details[open] summary::after {
+  content: "−";
+}
+.nocturne .guide-body details[open] summary, .nocturne .guide-body summary:hover {
+  color: #e6b4bd;
+}
+.nocturne .guide-body details p {
+  padding: 0 40px 24px 0;
+}
+@media (max-width: 700px) {
+  .nocturne .guide-hero {
+    padding: 36px 14px;
+  }
+  .nocturne .guide-nav {
+    gap: 0;
+  }
+  .nocturne .guide-nav a {
+    display: grid;
+    text-align: center;
+    align-items: center;
+    width: 25%;
+    font-size: .875rem;
+    letter-spacing: 0;
+    padding: 14px 0;
+  }
+  .nocturne .guide-body {
+    margin-bottom: 70px;
+  }
+  .nocturne .guide-body section + section {
+    margin-top: 48px;
+  }
+  .nocturne .guide-body summary {
+    font-size: 1rem;
+  }
+  .nocturne .guide-body details p {
+    padding-right: 0;
+  }
+  .nocturne .guide-body a[href^="mailto"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .nocturne .guide td, .nocturne .guide th {
+    padding: 13px 7px;
+    font-size: .875rem;
+  }
+  .nocturne .guide-hero .kicker {
+    font-size: .75rem;
+    letter-spacing: .1em;
+  }
+  .nocturne .sizer {
+    padding: 16px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+  }
+  .nocturne .sizer button {
+    grid-column: 1 / -1;
+  }
+  .nocturne .sizer input, .nocturne .sizer select {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .nocturne .sizer select {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 370px) {
+  .nocturne .guide-nav a {
+    font-size: .8125rem;
+  }
+  .nocturne .guide th, .nocturne .guide td {
+    padding: 12px 3px;
+    font-size: .8125rem;
+  }
+  .nocturne .sizer {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 330px) {
+  .nocturne .guide-nav a {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+}

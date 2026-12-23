@@ -1,0 +1,808 @@
+@import url("./font.css");
+
+/* 全站色彩與字級 */
+html.nocturne {
+  color-scheme: dark;
+  --ink: #0B0B0D;
+  --surface: #1b1a1f;
+  --paper: #efebe6;
+  --muted: #bbb6b6;
+  --line: #363439;
+  --wine: #812130;
+  --silver: #969298;
+  --gutter: clamp(1.25rem, 5.56vw, 5rem);
+  --nav-height: 4rem;
+}
+.nocturne * {
+  box-sizing: border-box;
+}
+html.nocturne {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+}
+.nocturne body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1rem/1.8 var(--font-main);
+}
+.nocturne h1, .nocturne h2, .nocturne h3, .nocturne p, .nocturne figure, .nocturne blockquote, .nocturne ul {
+  margin: 0;
+}
+.nocturne h1, .nocturne h2, .nocturne h3 {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.nocturne a {
+  color: inherit;
+  text-decoration: none;
+}
+.nocturne img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.nocturne input, .nocturne select, .nocturne button {
+  color: inherit;
+  font: inherit;
+}
+.nocturne button, .nocturne summary {
+  cursor: pointer;
+}
+.nocturne button {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.nocturne summary {
+  list-style: none;
+}
+.nocturne summary::-webkit-details-marker {
+  display: none;
+}
+.nocturne :focus-visible {
+  outline: 2px solid #e1b7b9;
+  outline-offset: 4px;
+}
+.nocturne [hidden] {
+  display: none !important;
+}
+.nocturne .skip, .nocturne .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.nocturne .skip:focus {
+  z-index: 90;
+  top: 4px;
+  left: 4px;
+  padding: 8px;
+  background: var(--ink);
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+.nocturne .wrap {
+  width: min(1280px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.nocturne .icon {
+  height: 1.3rem;
+  width: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+.nocturne .icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+.nocturne .member-link:hover, .nocturne .icon-btn:not(:disabled):hover {
+  color: #dba5af;
+}
+.nocturne .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: .6rem 2.1rem;
+  border-radius: 3px;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.nocturne .primary {
+  background: #ebe9ec;
+  color: #16151a;
+  font-weight: 400;
+}
+.nocturne .outline {
+  border: 1px solid #aaa7aa;
+  color: var(--paper);
+  background: transparent;
+}
+.nocturne .primary:hover {
+  background: white;
+  box-shadow: 0 0 22px #ddc4c32e;
+}
+.nocturne .outline:not(:disabled):hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.nocturne .heading {
+  position: relative;
+  text-align: center;
+  margin-bottom: 38px;
+}
+.nocturne .section-title {
+  font: 400 clamp(2rem, 3.33vw, 3rem)/1.35 var(--font-main);
+  letter-spacing: .045em;
+}
+.nocturne .kicker {
+  font: 400 .875rem/1.4 var(--font-main);
+  letter-spacing: .19em;
+  color: #d3ced0;
+  text-transform: uppercase;
+}
+.nocturne .ornament, .nocturne .crest {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+.nocturne .ornament::before, .nocturne .ornament::after {
+  content: "";
+  width: 52px;
+  height: 1px;
+  background: #464047;
+}
+.nocturne .ornament i, .nocturne .crest i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--wine);
+}
+.nocturne .signature {
+  display: block;
+}
+.nocturne .signature img {
+  width: 100%;
+}
+.nocturne .signature span {
+  display: block;
+  font-family: var(--font-main);
+  line-height: 1.2;
+  letter-spacing: .205em;
+  text-transform: uppercase;
+}
+
+/* 導覽列 */
+.nocturne .site-header {
+  height: var(--nav-height);
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: #050507f5;
+  border-bottom: 1px solid #ffffff08;
+}
+.nocturne .header-inner {
+  width: min(1320px,100% - 8.33vw);
+  height: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.nocturne .logo {
+  width: 48px;
+  justify-self: start;
+}
+.nocturne #nav, .nocturne .header-actions, .nocturne #nav summary {
+  display: flex;
+  align-items: center;
+}
+.nocturne #nav {
+  height: 100%;
+  font-size: .94rem;
+  letter-spacing: .08em;
+}
+.nocturne #nav > a, .nocturne .nav-drop, .nocturne #nav summary {
+  position: relative;
+}
+.nocturne #nav > a, .nocturne #nav summary {
+  display: flex;
+  height: var(--nav-height);
+  align-items: center;
+  gap: 6px;
+  padding-inline: 1.25rem;
+}
+.nocturne #nav > * + *::before {
+  content: "";
+  position: absolute;
+  top: 43%;
+  left: 0;
+  height: 14%;
+  width: 1px;
+  background: #4c4849;
+}
+.nocturne #nav summary svg {
+  width: .9rem;
+  transition: transform .2s;
+}
+.nocturne #nav details[open] summary svg {
+  transform: rotate(180deg);
+}
+.nocturne #nav a:hover, .nocturne #nav summary:hover, .nocturne #nav details[open] summary {
+  color: #e1a7b1;
+}
+.nocturne .drop-links {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 0;
+  background: #111014;
+  border: 1px solid var(--line);
+  width: 170px;
+  box-shadow: 0 16px 24px #0006;
+}
+.nocturne .drop-links a {
+  display: block;
+  padding: 8px 22px;
+}
+.nocturne .drop-links a:hover {
+  background: var(--surface);
+}
+.nocturne .header-actions {
+  justify-self: end;
+  gap: .35rem;
+}
+.nocturne .menu-toggle {
+  display: none;
+}
+
+/* 頁尾 */
+.nocturne .site-footer {
+  padding-block: clamp(76px, 9vw, 130px) 76px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.nocturne .footer-body {
+  display: grid;
+  grid-template-columns: minmax(235px, 1.5fr) 0.85fr 0.85fr minmax(270px, 1.2fr);
+  gap: 32px;
+  padding-bottom: 36px;
+}
+.nocturne .footer-intro .signature {
+  width: 240px;
+  max-width: 100%;
+  margin-bottom: 19px;
+}
+.nocturne .footer-intro .signature span {
+  color: var(--paper);
+  font-size: .9rem;
+  margin-top: 5px;
+}
+.nocturne .social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+.nocturne .social .social-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2d2b30;
+  border-radius: 50%;
+  color: #bdb9bc;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.nocturne .social .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.45;
+}
+.nocturne .social .social-link:hover,
+.nocturne .social .social-link:focus-visible {
+  border-color: #9e6972;
+  background: #29171c;
+  color: var(--paper);
+  text-decoration: none;
+}
+.nocturne .footer-body h2 {
+  color: var(--paper);
+  font: 400 1rem/1.5 var(--font-main);
+  letter-spacing: .06em;
+  margin-bottom: 22px;
+}
+.nocturne .footer-body nav a, .nocturne .contact a, .nocturne .contact p {
+  display: block;
+  width: fit-content;
+  margin-block: 8px;
+}
+.nocturne .footer-body a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nocturne .contact {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.nocturne .contact a {
+  max-width: 100%;
+  font-size: .875rem;
+}
+.nocturne .footer-bottom {
+  padding-block: 22px;
+  border-top: 1px solid #28272a;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+.nocturne .footer-bottom small {
+  font: .875rem/1.5 var(--font-main);
+}
+.nocturne .payments {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nocturne .payments span {
+  border: 1px solid #29282b;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: .75rem;
+  color: #dedbdd;
+}
+.nocturne .payments span:first-child {
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.nocturne #toast:not(:empty) {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  padding: 10px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  z-index: 24;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1020px) {
+  .nocturne .footer-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+  }
+  .nocturne .footer-intro {
+    grid-column: 1/-1;
+  }
+  .nocturne .contact {
+    grid-column: 1/-1;
+  }
+  .nocturne .footer-bottom {
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+  .nocturne .site-footer {
+    padding-bottom: 28px;
+  }
+}
+@media (max-width: 760px) {
+  html.nocturne {
+    --nav-height: 56px;
+  }
+  .nocturne .header-inner {
+    width: calc(100% - 1.25rem);
+  }
+  .nocturne .header-actions {
+    gap: 0;
+  }
+  .nocturne .menu-toggle {
+    display: grid;
+  }
+  .nocturne .logo {
+    width: 43px;
+  }
+  .nocturne #nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: auto;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    background: #100f12;
+    border-bottom: 1px solid var(--line);
+    padding: 8px var(--gutter) 20px;
+  }
+  .nocturne #nav.is-open {
+    display: block;
+  }
+  .nocturne #nav > * + *::before {
+    display: none;
+  }
+  .nocturne #nav > a, .nocturne #nav summary {
+    justify-content: space-between;
+    padding-inline: 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nocturne .drop-links {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: auto;
+    transform: none;
+    border: 0;
+    box-shadow: none;
+    background: var(--surface);
+  }
+  .nocturne .drop-links a {
+    padding: 10px 14px;
+  }
+  .nocturne .heading {
+    margin-bottom: 28px;
+  }
+  .nocturne .heading .kicker {
+    margin-top: 4px;
+  }
+  .nocturne .kicker {
+    font-size: .8rem;
+  }
+  .nocturne .payments {
+    gap: 5px;
+  }
+  .nocturne .payments span {
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.nocturne, .nocturne body * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 會員與導覽按鈕 */
+.nocturne .member-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.nocturne .member-link .icon {
+  width: 21px;
+  height: 21px;
+}
+@media (max-width: 1000px) {
+  .nocturne .member-link {
+    min-width: 42px;
+    padding: 0;
+  }
+  .nocturne #member-label {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .nocturne .header-actions .icon-btn, .nocturne .member-link {
+    width: 38px;
+    min-width: 38px;
+  }
+}
+@media (max-width: 480px) {
+  .nocturne .contact a {
+    overflow-wrap: anywhere;
+  }
+  .nocturne .social {
+    gap: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .nocturne .header-actions .icon-btn, .nocturne .member-link {
+    width: 35px;
+    min-width: 35px;
+  }
+}
+@media (max-width: 360px) {
+  .nocturne .contact a {
+    font-size: .79rem;
+  }
+}
+@media (max-width: 330px) {
+  .nocturne .header-actions .icon-btn, .nocturne .member-link {
+    width: 32px;
+    min-width: 32px;
+  }
+}
+
+/* 商品搜尋 */
+html.nocturne:has(#product-search[open]) {
+  overflow: hidden;
+}
+.nocturne #product-search {
+  --inset: clamp(18px, 5vw, 34px);
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(100%, 530px);
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-left: 1px solid var(--line);
+  color: var(--paper);
+  background: var(--ink);
+  font: inherit;
+  overflow: hidden;
+}
+.nocturne #product-search[open] {
+  display: flex;
+  flex-direction: column;
+  animation: show-search .22s ease-out;
+}
+@keyframes show-search {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.nocturne #product-search::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.nocturne .search-head {
+  flex: none;
+  padding: max(22px, env(safe-area-inset-top)) var(--inset) 0;
+}
+.nocturne .search-title-row, .nocturne .search-field, .nocturne .search-summary,
+.nocturne .hit-meta {
+  display: flex;
+  align-items: center;
+}
+.nocturne #search-title {
+  font-size: 1.75rem;
+  letter-spacing: .08em;
+}
+.nocturne .search-title-row span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 16px;
+  color: var(--muted);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+.nocturne .search-title-row span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--wine);
+  transform: rotate(45deg);
+}
+.nocturne #search-close {
+  margin-left: auto;
+  margin-right: -10px;
+}
+.nocturne .search-field {
+  margin: 20px 0 16px;
+  padding: 2px 3px;
+  border: 1px solid #544f55;
+  border-radius: 3px;
+  background: #141317;
+  color: var(--muted);
+}
+.nocturne .search-field:focus-within {
+  border-color: #b8a1a4;
+}
+.nocturne .search-field .icon-btn {
+  flex: none;
+}
+.nocturne #search-word {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font-size: 1rem;
+  padding: 6px 2px;
+  outline: none;
+  appearance: none;
+}
+.nocturne #search-word::placeholder {
+  color: #aaa4a7;
+}
+.nocturne #search-word::-webkit-search-cancel-button {
+  display: none;
+}
+.nocturne .search-types {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.nocturne .search-types button {
+  flex: auto;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.nocturne .search-types button:hover {
+  color: var(--paper);
+  border-color: var(--silver);
+}
+.nocturne .search-types [aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+.nocturne .search-summary {
+  justify-content: space-between;
+  min-height: 54px;
+  margin-top: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+  letter-spacing: .04em;
+}
+.nocturne #search-reset {
+  min-height: 40px;
+  color: #e5b8bf;
+}
+.nocturne #search-reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nocturne .search-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--inset) max(26px, env(safe-area-inset-bottom));
+  scrollbar-width: thin;
+  scrollbar-color: #62555a var(--ink);
+}
+.nocturne #search-list {
+  list-style: none;
+  padding: 0;
+}
+.nocturne .search-hit {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 22px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #2b292e;
+  outline-offset: -2px;
+}
+.nocturne .search-hit img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--surface);
+  border-radius: 2px;
+}
+.nocturne .hit-info {
+  display: grid;
+  gap: 4px;
+  line-height: 1.5;
+}
+.nocturne .hit-meta {
+  gap: 10px;
+  font-size: .75rem;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+.nocturne .hit-tag:not(:empty) {
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--wine);
+  color: white;
+  letter-spacing: .05em;
+}
+.nocturne .sold-out .hit-tag {
+  background: #403d42;
+}
+.nocturne .hit-name {
+  font-size: 1.1rem;
+  letter-spacing: .025em;
+}
+.nocturne .hit-material {
+  font-size: .875rem;
+  color: var(--muted);
+}
+.nocturne .hit-price {
+  font-size: .95rem;
+}
+.nocturne .search-hit .icon {
+  color: var(--silver);
+  transition: transform .2s;
+}
+.nocturne .search-hit:hover .icon, .nocturne .search-hit:focus-visible .icon {
+  transform: translateX(4px);
+  color: var(--paper);
+}
+.nocturne .search-hit:hover .hit-name {
+  color: #edbac4;
+}
+.nocturne .search-empty {
+  text-align: center;
+  padding: 8vh 0 1rem;
+}
+.nocturne .search-empty h3 {
+  margin: 20px 0 8px;
+}
+.nocturne .search-empty p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+@media (max-width: 500px) {
+  .nocturne #product-search {
+    border-left: none;
+  }
+  .nocturne .search-head {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .nocturne #search-title {
+    font-size: 1.45rem;
+  }
+  .nocturne .search-field {
+    margin: 10px 0 12px;
+  }
+  .nocturne .search-types {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .nocturne .search-summary {
+    min-height: 44px;
+    margin-top: 2px;
+  }
+  .nocturne .search-hit {
+    grid-template-columns: 72px minmax(0, 1fr) 18px;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .nocturne .hit-name {
+    font-size: 1rem;
+  }
+  .nocturne .hit-material {
+    font-size: .82rem;
+  }
+}
+/* 橫放手機或視窗很矮時，讓搜尋欄和結果一起捲動。 */
+@media (max-height: 480px) {
+  .nocturne #product-search[open] {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nocturne .search-scroll {
+    overflow: visible;
+  }
+}

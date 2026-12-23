@@ -1,0 +1,760 @@
+/* 首頁 */
+.nocturne .home .site-header {
+  margin-bottom: calc(-1 * var(--nav-height));
+  background: #020203de;
+}
+.nocturne .home-section {
+  margin-top: clamp(108px, 16.67vw, 240px);
+}
+
+/* 主視覺 */
+.nocturne .hero {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  height: max(690px, 62.5vw);
+  background: var(--ink);
+}
+.nocturne .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--ink) 0%, #0B0B0Db3 7%, transparent 19%),
+    linear-gradient(to bottom, #07070a99 0%, #05050959 45%, #05050920 72%, #06060a52 100%),
+    url("../image/BG01.png") center bottom / cover no-repeat;
+}
+.nocturne .hero-content {
+  padding-top: max(105px,8.5vw);
+}
+.nocturne .crest {
+  gap: 6px;
+  margin: 0 0 1.45vw;
+  height: 12px;
+}
+.nocturne .crest::before, .nocturne .crest::after {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #cec1bb;
+}
+.nocturne .crest i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #b36e7a;
+  background: #662033;
+}
+.nocturne .hero .signature {
+  width: max(440px,40vw);
+  margin-inline: auto;
+}
+.nocturne .hero .signature span {
+  font-size: max(1.64rem,2.36vw);
+  line-height: 1.2;
+  padding-left: .2em;
+  margin-top: .3vw;
+}
+.nocturne .hero-content > p {
+  font: 400 max(1rem,1.1vw)/1.55 var(--font-main);
+  letter-spacing: .085em;
+  color: #ded9da;
+  margin: max(18px,1.55vw) 0 max(15px,1.35vw);
+}
+.nocturne .hero-content .btn {
+  min-width: 200px;
+}
+.nocturne .hero-content .icon {
+  width: .88rem;
+}
+.nocturne .hero-bar {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  height: max(72px,6vw);
+  border-top: 1px solid #ffffff24;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nocturne .ad-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  min-width: 0;
+}
+.nocturne .ad-info {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.nocturne .ad-series {
+  font: .8rem var(--font-main);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+.nocturne #ad-toggle {
+  width: 32px;
+  flex: none;
+}
+.nocturne #ad-toggle::before {
+  content: "";
+  border-inline: 2px solid currentColor;
+  width: 3px;
+  height: 10px;
+}
+.nocturne #ad-toggle.paused::before {
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  height: 0;
+  width: 0;
+  margin-left: 8px;
+}
+.nocturne .ad-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  color: var(--paper);
+}
+.nocturne .ad-name::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: #a26370;
+  margin-right: 16px;
+}
+.nocturne .ad-name:hover, .nocturne .view-all:hover {
+  color: #edbac4;
+}
+.nocturne .join-link:hover {
+  border-color: #bdb5b6;
+  background: #ffffff0d;
+}
+.nocturne .join-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 17px;
+  border: 1px solid #ffffff38;
+  border-radius: 30px;
+  font-size: .9rem;
+  letter-spacing: .045em;
+  color: var(--paper);
+  transition: border-color .2s, background-color .2s;
+}
+.nocturne .join-link .icon {
+  width: 16px;
+}
+
+/* 新品 */
+.nocturne .new-section {
+  padding-top: clamp(80px, 8.33vw, 120px);
+}
+.nocturne .view-all {
+  position: absolute;
+  right: 0;
+  top: 43%;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-bottom: 1px solid #938c90;
+  font-size: .89rem;
+  padding-bottom: 3px;
+}
+.nocturne .view-all .icon {
+  width: 16px;
+}
+.nocturne .slider {
+  --gap: clamp(18px,2.22vw,32px);
+  display: grid;
+  gap: var(--gap);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.nocturne .slider::-webkit-scrollbar {
+  display: none;
+}
+.nocturne .product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  scroll-snap-align: start;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.nocturne .product-card:focus-visible,
+.nocturne .collection:focus-visible {
+  outline-offset: -3px;
+}
+.nocturne .product-card:hover img, .nocturne .collection:hover img {
+  transform: scale(1.04);
+}
+.nocturne .product-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #111;
+}
+.nocturne .product-photo img, .nocturne .collection img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.nocturne .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #781927;
+  padding: 4px 9px;
+  border-radius: 3px;
+  font: .75rem/1.4 var(--font-main);
+  letter-spacing: .06em;
+}
+.nocturne .product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 19px 18px 20px;
+}
+.nocturne .product-info :is(h2,h3) {
+  font: 400 1.12rem/1.5 var(--font-main);
+  text-wrap: balance;
+}
+.nocturne .product-info p {
+  font-size: .875rem;
+  color: var(--muted);
+  margin: 3px 0 10px;
+}
+.nocturne .product-info .spec {
+  display: inline-block;
+  white-space: nowrap;
+}
+.nocturne .price {
+  margin-top: auto;
+  font: 1.125rem/1.5 var(--font-main);
+  letter-spacing: .04em;
+}
+.nocturne .slider-controls, .nocturne #dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nocturne .slider-controls {
+  gap: 16px;
+  margin-top: 34px;
+}
+.nocturne .circle {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #8d8a8d;
+  width: 44px;
+  height: 44px;
+}
+.nocturne .circle .icon {
+  width: 17px;
+}
+.nocturne .circle:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.nocturne .circle:hover:not(:disabled) {
+  background: var(--surface);
+}
+.nocturne #dots button {
+  width: 17px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.nocturne #dots button::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #59565c;
+}
+.nocturne #dots [aria-current]::after {
+  width: 7px;
+  height: 7px;
+  background: var(--paper);
+}
+
+/* 探索系列 */
+.nocturne .collections-grid {
+  width: 98%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px,1.67vw,24px);
+}
+.nocturne .collection {
+  grid-column: span 3;
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  aspect-ratio: 5/6;
+}
+.nocturne .collection:nth-child(-n+3) {
+  grid-column: span 4;
+}
+.nocturne .collection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff0e;
+  pointer-events: none;
+  background: linear-gradient(0deg,#0B0B0De6, #0B0B0Dc4 13%, transparent 47%);
+}
+.nocturne .collection-label {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.7vw 1.4vw;
+}
+.nocturne .collection-label h3 {
+  font: clamp(1.35rem,2.22vw,2rem)/1.35 var(--font-main);
+}
+.nocturne .collection-label span {
+  display: block;
+  font: 0.9rem/1.4 var(--font-main);
+  letter-spacing: .1em;
+  color: #d3cbcd;
+}
+.nocturne .collection-label .icon {
+  position: absolute;
+  right: 0;
+  top: 36%;
+}
+
+/* 品牌故事 */
+.nocturne .story {
+  display: grid;
+  grid-template-columns: 46.25% 1fr;
+  gap: 6.25%;
+  align-items: center;
+}
+.nocturne .atelier-photo {
+  position: relative;
+}
+.nocturne .atelier-photo img {
+  position: relative;
+  width: 100%;
+}
+.nocturne .atelier-photo::before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  border: 1px solid #7d7776;
+}
+.nocturne .atelier-copy .kicker {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: .8rem/1.4 var(--font-main);
+  letter-spacing: .2em;
+}
+.nocturne .atelier-copy .kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #ccc3c4;
+}
+.nocturne .atelier-copy h2 {
+  margin: 14px 0 12px;
+}
+.nocturne .atelier-copy p:not(.kicker) {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 29em;
+}
+.nocturne .atelier-copy p + p {
+  margin-top: .8em;
+}
+.nocturne #craft {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 0;
+  margin: clamp(28px,3.6vw,52px) 0;
+  list-style: none;
+}
+.nocturne #craft li {
+  font-size: .9rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.nocturne #craft li + li {
+  border-left: 1px solid #2e2d30;
+}
+.nocturne #craft .icon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.1;
+}
+.nocturne .atelier-copy > .btn {
+  margin-top: 32px;
+  min-width: 185px;
+}
+
+/* 配戴心得 */
+.nocturne .reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px,1.67vw,24px);
+}
+.nocturne .review {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #62575c;
+  padding: 24px clamp(18px,2.1vw,30px);
+  background: transparent;
+}
+.nocturne .review::before {
+  content: "“";
+  color: #a93349;
+  font: 3.6rem/.92 var(--font-main);
+  height: 44px;
+}
+.nocturne .review blockquote {
+  font-size: 1rem;
+  line-height: 1.7;
+  flex: 1;
+}
+.nocturne .stars {
+  letter-spacing: .26em;
+  margin: 14px 0;
+  font-size: .87rem;
+}
+.nocturne .review figcaption {
+  padding-top: 16px;
+  border-top: 1px solid #353338;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+/* 電子報 */
+.nocturne .newsletter {
+  margin-top: clamp(90px,8.33vw,120px);
+  min-height: 441px;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  text-align: center;
+  background:
+    linear-gradient(to bottom, var(--ink), transparent 18%, transparent 82%, var(--ink)),
+    url("../image/BG02.png") center / cover no-repeat, var(--ink);
+}
+.nocturne .newsletter .kicker {
+  font: .815rem/1.4 var(--font-main);
+  letter-spacing: .2em;
+}
+.nocturne .newsletter h2 {
+  margin: 10px 0;
+  text-wrap: balance;
+}
+.nocturne .newsletter h2 + p {
+  color: #cec9cb;
+  font-size: 1rem;
+  text-wrap: balance;
+}
+.nocturne #subscribe {
+  display: flex;
+  width: min(530px,100%);
+  margin-top: 26px;
+}
+.nocturne #subscribe input {
+  padding: 12px 18px;
+  flex: 1;
+  min-width: 0;
+  background: #0B0B0D99;
+  border: 1px solid #928e8e;
+  border-radius: 3px 0 0 3px;
+}
+.nocturne #subscribe input::placeholder {
+  color: #bbb5b8;
+}
+.nocturne #subscribe button {
+  width: 25%;
+  background: var(--wine);
+  border-radius: 0 3px 3px 0;
+  letter-spacing: .1em;
+}
+
+.nocturne button:disabled, .nocturne input:disabled {
+  cursor: default;
+}
+.nocturne #subscribe input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .nocturne .hero {
+    height: max(645px, 64vw);
+  }
+  .nocturne .hero-content {
+    padding-top: 88px;
+  }
+  .nocturne .hero .signature {
+    width: 410px;
+  }
+  .nocturne .product-info {
+    padding: 14px;
+  }
+  .nocturne .product-info :is(h2,h3) {
+    font-size: 1rem;
+  }
+  .nocturne .collection-label {
+    inset: auto 15px 15px;
+  }
+  .nocturne .collection-label span {
+    font-size: .9rem;
+  }
+}
+@media (max-width: 900px) {
+  .nocturne .slider {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+  .nocturne .collections-grid {
+    width: 100%;
+    grid-template-columns: repeat(6,1fr);
+  }
+  .nocturne .collection {
+    grid-column: span 3;
+  }
+  .nocturne .collection:nth-child(-n+3) {
+    grid-column: span 2;
+  }
+  .nocturne .collection-label h3 {
+    font-size: 1.5rem;
+  }
+  .nocturne .story {
+    gap: 6%;
+  }
+  .nocturne #craft li {
+    font-size: .8rem;
+  }
+  .nocturne .reviews {
+    grid-template-columns: 1fr;
+  }
+  .nocturne .review {
+    padding: 22px 26px;
+  }
+  .nocturne .review::before {
+    height: 34px;
+  }
+}
+@media (max-width: 810px) {
+  .nocturne .ad-series, .nocturne .ad-name::before {
+    display: none;
+  }
+  .nocturne .ad-label {
+    gap: 2px;
+  }
+}
+@media (max-width: 760px) {
+  .nocturne .hero {
+    height: clamp(580px, 90vw, 665px);
+  }
+  .nocturne .hero::before {
+    background:
+      linear-gradient(to top, var(--ink) 0%, #0B0B0D5e 18%, transparent 30%, transparent 59%, var(--ink) 97%),
+      linear-gradient(#05050970,#05050912),
+      url("../image/BG01.png") center bottom / auto 87% no-repeat;
+  }
+  .nocturne .hero-content {
+    padding-top: 96px;
+  }
+  .nocturne .hero .signature {
+    width: min(80vw,420px);
+  }
+  .nocturne .hero .signature span {
+    font-size: min(4.8vw,1.6rem);
+    margin-top: 6px;
+  }
+  .nocturne .hero-content > p {
+    font-size: .92rem;
+    letter-spacing: .05em;
+  }
+  .nocturne .crest {
+    margin-bottom: 18px;
+  }
+  .nocturne .hero-content .btn {
+    min-width: 176px;
+    min-height: 46px;
+    font-size: .94rem;
+    padding-inline: 20px;
+  }
+  .nocturne .hero-bar {
+    height: 65px;
+    padding-inline: 0;
+  }
+  .nocturne .story {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  .nocturne .atelier-photo {
+    width: calc(100% - 12px);
+  }
+  .nocturne .atelier-photo::before {
+    inset: 12px -12px -12px 12px;
+  }
+  .nocturne .story h2 {
+    font-size: clamp(1.6rem,7.5vw,2.5rem);
+  }
+  .nocturne .newsletter {
+    box-sizing: border-box;
+    min-height: 405px;
+  }
+  .nocturne .newsletter h2 {
+    max-width: 9em;
+  }
+  .nocturne .hero-bar {
+    width: 94%;
+    left: 3%;
+  }
+  .nocturne .hero-content > p {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 580px) {
+  .nocturne .view-all {
+    font-size: .8rem;
+    top: auto;
+    bottom: 0;
+  }
+  .nocturne .view-all .icon {
+    display: none;
+  }
+  .nocturne .slider {
+    --gap: 12px;
+  }
+  .nocturne .slider-controls {
+    margin-top: 22px;
+  }
+  .nocturne .product-info {
+    padding: 11px 9px 14px;
+  }
+  .nocturne .product-info :is(h2,h3) {
+    font-size: .94rem;
+  }
+  .nocturne .product-info p {
+    font-size: .8rem;
+    line-height: 1.5;
+  }
+  .nocturne .badge {
+    top: 9px;
+    left: 9px;
+    font-size: .75rem;
+    padding: 3px 6px;
+  }
+  .nocturne .price {
+    font-size: 1rem;
+  }
+  .nocturne .collections-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .nocturne .collection, .nocturne .collection:nth-child(-n+3) {
+    grid-column: span 1;
+  }
+  .nocturne .collection:first-child {
+    grid-column: span 2;
+    aspect-ratio: 1.36;
+  }
+  .nocturne .collection:first-child img {
+    object-position: 50% 31%;
+  }
+  .nocturne .collection-label {
+    inset: auto 10px 10px;
+  }
+  .nocturne .collection-label span {
+    font-size: .8rem;
+    letter-spacing: .05em;
+  }
+  .nocturne .collection-label h3 {
+    font-size: 1.32rem;
+  }
+  .nocturne .collection-label .icon {
+    top: 10%;
+    width: 16px;
+  }
+  .nocturne .newsletter {
+    background-size: 100% 100%, auto 100%;
+  }
+  .nocturne #subscribe input {
+    padding: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .nocturne .view-all {
+    font-size: 0.8125rem;
+  }
+  .nocturne .collection-label span {
+    font-size: 0.766rem;
+    letter-spacing: 0.02em;
+  }
+  .nocturne .collection:first-child img {
+    object-position: 50% 24%;
+  }
+  .nocturne .join-link {
+    font-size: .81rem;
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .nocturne .ad-name {
+    font-size: .82rem;
+    letter-spacing: .02em;
+  }
+}
+@media (max-width: 380px) {
+  .nocturne .collection-label span {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 365px) {
+  .nocturne .hero-content > p {
+    font-size: .875rem;
+  }
+  .nocturne .view-all {
+    bottom: -18px;
+    border: none;
+  }
+  .nocturne .product-info :is(h2,h3) {
+    font-size: .875rem;
+  }
+}
+@media (max-width: 360px) {
+  .nocturne .join-link {
+    padding-inline: 9px;
+    letter-spacing: .01em;
+  }
+  .nocturne .ad-name {
+    font-size: .75rem;
+  }
+}
+@media (max-width: 330px) {
+  .nocturne .hero-content > p {
+    letter-spacing: 0;
+  }
+}
