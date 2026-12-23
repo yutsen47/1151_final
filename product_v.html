@@ -1,12 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/product.css" />
 </head>
 <body>
-    
+
+<header>
+  <a href="index.html" class="store-name">NOCTURNE</a>
+  <div class="header-right">
+    <button class="header-auth-btn" id="auth-btn">登入 / 註冊</button>
+    <div class="header-user" id="user-info" hidden>
+      <a href="member.html" class="header-user-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span id="header-username"></span>
+      </a>
+      <button class="header-logout-btn" id="logout-btn">登出</button>
+    </div>
+    <button class="cart-btn" id="cart-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      購物車
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<nav>
+  <ul class="type">
+    <li data-cat-id="rings">
+      <span class="nav-label">戒指</span>
+    </li>
+    <li data-cat-id="necklaces">
+      <span class="nav-label">項鍊</span>
+    </li>
+    <li data-cat-id="earrings">
+      <span class="nav-label">耳環</span>
+    </li>
+    <li data-cat-id="brooches">
+      <span class="nav-label">胸針</span>
+    </li>
+    <li data-cat-id="belt_buckles">
+      <span class="nav-label">皮帶扣</span>
+    </li>
+    <li data-cat-id="nose_rings">
+      <span class="nav-label">鼻環</span>
+    </li>
+    <li data-cat-id="hair_accessories">
+      <span class="nav-label">髮飾</span>
+    </li>
+  </ul>
+</nav>
+
+<main>
+  <div id="product-sections"></div>
+</main>
+
+<footer>
+  <span>
+    <a href="#">官方粉絲團</a>
+    <span class="footer-sep">|</span>
+    <a href="#">聯絡資訊</a>
+    <span class="footer-sep">|</span>
+    <a href="#">地址</a>
+  </span>
+  <span class="footer-copy">© 2026 NOCTURNE. All rights reserved.</span>
+</footer>
+
+<div id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
