@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>商品詳情</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/product.css" />
+  <link rel="stylesheet" href="../css/product.css" />
 </head>
 <body>
 
 <header>
-  <a href="index.html" class="store-name">NOCTURNE</a>
+  <a href="../index.html" class="store-name">NOCTURNE</a>
   <div class="header-right">
     <a href="product_v.html" class="shop-link">全部商品</a>
     <button class="header-auth-btn" id="auth-btn">登入 / 註冊</button>
     <div class="header-user" id="user-info" hidden>
-      <a href="member.html" class="header-user-link">
+      <a href="../member/member.html" class="header-user-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
           <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
         </svg>
@@ -39,32 +39,32 @@
 <nav>
   <ul class="type">
     <li data-cat-id="rings">
-      <span class="nav-label">戒指</span>
+      <a class="nav-label" href="product_v.html?category=rings">戒指</a>
     </li>
     <li data-cat-id="necklaces">
-      <span class="nav-label">項鍊</span>
+      <a class="nav-label" href="product_v.html?category=necklaces">項鍊</a>
     </li>
     <li data-cat-id="earrings">
-      <span class="nav-label">耳環</span>
+      <a class="nav-label" href="product_v.html?category=earrings">耳環</a>
     </li>
     <li data-cat-id="brooches">
-      <span class="nav-label">胸針</span>
+      <a class="nav-label" href="product_v.html?category=brooches">胸針</a>
     </li>
     <li data-cat-id="belt_buckles">
-      <span class="nav-label">皮帶扣</span>
+      <a class="nav-label" href="product_v.html?category=belt_buckles">皮帶扣</a>
     </li>
     <li data-cat-id="nose_rings">
-      <span class="nav-label">鼻環</span>
+      <a class="nav-label" href="product_v.html?category=nose_rings">鼻環</a>
     </li>
     <li data-cat-id="hair_accessories">
-      <span class="nav-label">髮飾</span>
+      <a class="nav-label" href="product_v.html?category=hair_accessories">髮飾</a>
     </li>
   </ul>
 </nav>
 
 
 <div class="pd-breadcrumb" id="pd-breadcrumb">
-  <a href="index.html">首頁</a>
+  <a href="../index.html">首頁</a>
   <span class="bc-sep">›</span>
   <a href="product_v.html" id="bc-category">全部商品</a>
   <span class="bc-sep">›</span>
@@ -77,7 +77,7 @@
   
   <div class="pd-gallery">
     <div class="pd-main-img-wrap">
-      <img id="pd-main-img" src="" alt="商品圖片" />
+      <img id="pd-main-img" alt="商品圖片" />
     </div>
     <div class="pd-thumbs" id="pd-thumbs">
       
@@ -194,19 +194,19 @@
 
 <footer>
   <span>
-    <a href="#">官方粉絲團</a>
+    <a href="https://www.facebook.com/profile.php?id=61597895487899">官方粉絲團</a>
     <span class="footer-sep">|</span>
-    <a href="#">聯絡資訊</a>
+    <a href="mailto:nocturnegothic925@gmail.com">聯絡資訊</a>
     <span class="footer-sep">|</span>
-    <a href="#">地址</a>
+    <a href="../about/aboutus.html#workshop">地址</a>
   </span>
   <span class="footer-copy">© 2026 NOCTURNE. All rights reserved.</span>
 </footer>
 
 <div id="toast"></div>
 
-<script src="js/data.js"></script>
-<script src="js/shared.js"></script>
-<script src="js/product.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/product.js"></script>
 </body>
 </html>

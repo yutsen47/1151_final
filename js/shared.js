@@ -29,7 +29,11 @@ function getAllProducts() {
     )
   );
 }
-const findProduct = (id) => getAllProducts().find((p) => p.id === Number(id));
+// 首頁使用 R01 等編號，購物車仍沿用數字 ID。
+function findProduct(id) {
+  const code = String(id).trim().toUpperCase();
+  return getAllProducts().find((p) => p.id === Number(id) || p.code === code);
+}
 
 /*提示訊息*/
 let toastTimer;
@@ -139,7 +143,10 @@ function initCart() {
 function renderAuth() {
   const name = store.get('user', null);
   if ($('#auth-btn')) $('#auth-btn').style.display = name ? 'none' : '';
-  if ($('#user-info')) $('#user-info').style.display = name ? 'flex' : 'none';
+  if ($('#user-info')) {
+    $('#user-info').hidden = !name;
+    $('#user-info').style.display = name ? 'flex' : 'none';
+  }
   if ($('#header-username')) $('#header-username').textContent = name || '';
 }
 
@@ -195,3 +202,7 @@ function createCard(product) {
   paint();
   return card;
 }
+
+// 兩個商品頁都在頁尾載入這支程式，按鈕已經存在。
+if ($('#cart-btn')) initCart();
+if ($('#auth-btn')) initAuth();

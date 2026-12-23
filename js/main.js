@@ -16,10 +16,16 @@
     container.appendChild(section);
   });
 
-  // 點上方分類，捲到該區
-  document.querySelectorAll('.type > li').forEach((li) =>
-    li.addEventListener('click', () =>
-      document.getElementById(li.dataset.catId)?.scrollIntoView({ behavior: 'smooth' })
-    )
+  // 首頁傳 R、BK 等代碼，商品詳情頁傳 rings、belt_buckles 等分類名稱。
+  const params = new URLSearchParams(location.search);
+  if (params.get('cart') === 'open') $('#cart-btn').click();
+  const requested = params.get('category') || '';
+  const category = CATEGORIES.find((cat) =>
+    cat.code === requested.toUpperCase() || cat.id === requested.toLowerCase()
   );
+  if (category && !location.hash) {
+    window.addEventListener('load', () => {
+      if (!location.hash) document.getElementById(category.id).scrollIntoView();
+    });
+  }
 })();

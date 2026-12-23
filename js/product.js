@@ -16,6 +16,7 @@
   $('#pd-price').textContent = product.price;
   $('#pd-cat-tag').textContent = product.catName;
   $('#bc-category').textContent = product.catName;
+  $('#bc-category').href = 'product_v.html?category=' + product.catId;
   $('#bc-product').textContent = product.name;
 
   $('#pd-desc').textContent = product.desc || '商品介紹準備中。';
