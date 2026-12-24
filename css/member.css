@@ -1,7 +1,7 @@
 .nocturne .hidden {
   display: none;
 }
-
+/*hover 轉場與響應式數值曾透過 AI 協助調整與除錯。*/
 /* 登入框 */
 .nocturne .login-box {
   width: 390px;
