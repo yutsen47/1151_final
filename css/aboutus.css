@@ -1,0 +1,84 @@
+/* ====== 關於我們專用（搭配全站 nocturne 共用 style.css） ====== */
+
+.nocturne .about-container {
+  width: min(860px, 100%);
+  margin: 0 auto 88px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.nocturne .about-section {
+  margin-bottom: 44px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nocturne .about-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.nocturne .about-section h2 {
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--paper);
+  margin-bottom: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--wine);
+}
+
+.nocturne .about-section p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* 品牌工坊地圖（深色暗黑濾鏡） */
+.nocturne .map-box {
+  border: 1px solid var(--line);
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.nocturne .map-box iframe {
+  display: block;
+  filter: grayscale(85%) invert(92%) contrast(90%);
+}
+
+/* 聯絡我們 & 人才招募卡片 */
+.nocturne .info-card {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+
+.nocturne .info-card:last-child {
+  margin-bottom: 0;
+}
+
+.nocturne .info-card h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+
+.nocturne .info-card p {
+  margin-bottom: 6px;
+}
+
+.nocturne .info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.nocturne .gray-text {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
