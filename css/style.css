@@ -806,3 +806,12 @@ html.nocturne:has(#product-search[open]) {
     overflow: visible;
   }
 }
+.dropdown-menu a {
+  padding: 8px 14px;
+}
+/* 區隔「獨立新頁面」的連結 */˙
+.dropdown-menu a[href*="team.html"] {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 10px;
+}
