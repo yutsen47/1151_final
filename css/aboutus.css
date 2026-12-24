@@ -1,5 +1,3 @@
-/* ====== 關於我們專用（搭配全站 nocturne 共用 style.css） ====== */
-
 .nocturne .about-container {
   width: min(860px, 100%);
   margin: 0 auto 88px;
@@ -37,6 +35,7 @@
   margin-bottom: 10px;
 }
 
+/* AI 輔助說明：濾鏡參數調整 */
 /* 品牌工坊地圖（深色暗黑濾鏡） */
 .nocturne .map-box {
   border: 1px solid var(--line);
