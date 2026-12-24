@@ -69,7 +69,7 @@
     }).join('');
 
   function renderReviews() {
-    const reviews = store.get(reviewKey, []);
+    const reviews = [...store.get(reviewKey, []), ...(product.reviews || [])];
     const count = reviews.length;
     const avg = count ? reviews.reduce((s, r) => s + r.stars, 0) / count : 0;
     const score = count ? avg.toFixed(1) : '0.0';
@@ -132,8 +132,9 @@
   renderReviews();
 
   /*庫存與同類商品*/
-  $('#pd-stock').textContent = product.stock === 0 ? '已售完' : '庫存充足';
-  $('#pd-add-cart').disabled = product.stock === 0;
+  const soldOut = product.tag === '售完';
+  $('#pd-stock').textContent = soldOut ? '已售完' : '庫存充足';
+  $('#pd-add-cart').disabled = soldOut;
 
   getAllProducts()
     .filter((p) => p.catId === product.catId && p.id !== product.id)

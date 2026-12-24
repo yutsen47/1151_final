@@ -178,7 +178,7 @@ function createCard(product) {
         <span class="price">${product.price}</span>
         <div class="card-actions">
           <button class="add-cart-btn">加入購物車</button>
-          <button class="wish-btn">♡ 追蹤</button>
+          <button class="add-cart-btn wish-btn">♡ 追蹤</button>
         </div>
       </div>
     </div>`;

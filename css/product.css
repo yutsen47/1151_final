@@ -425,6 +425,7 @@ main {
   gap: 8px;
 }
 
+
 .price {
   color: var(--accent);
   font-family: 'Noto Serif TC', serif;
@@ -465,6 +466,15 @@ main {
   width: 13px;
   height: 13px;
   flex-shrink: 0;
+}
+.card-actions {
+  display: flex; gap: 8px;
+}
+.wish-btn.active {
+  color: var(--accent); border-color: var(--accent);
+}
+.wish-btn.active:hover {
+  color: var(--surface);
 }
 
 
