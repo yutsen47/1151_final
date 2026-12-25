@@ -154,6 +154,10 @@ nav {
   position: relative;
   z-index: 90;
 }
+nav a.nav-label {
+  color: inherit;
+  text-decoration: none;
+}
 
 .shop-link {
   color: var(--text-muted);
