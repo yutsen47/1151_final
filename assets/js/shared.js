@@ -168,6 +168,8 @@ function initAuth() {
 }
 
 /*商品卡片*/
+/*商品卡片*/
+/*商品卡片*/
 function createCard(product) {
   const card = document.createElement('div');
   card.className = 'card';
@@ -181,28 +183,11 @@ function createCard(product) {
         <span class="price">${product.price}</span>
         <div class="card-actions">
           <button class="add-cart-btn">加入購物車</button>
-          <button class="add-cart-btn wish-btn">♡ 追蹤</button>
         </div>
       </div>
     </div>`;
 
-  const wishBtn = card.querySelector('.wish-btn');
-  const paint = () => {
-    const saved = store.get('wishlist', []).includes(product.id);
-    wishBtn.classList.toggle('active', saved);
-    wishBtn.textContent = saved ? '♥ 已追蹤' : '♡ 追蹤';
-  };
-
-  wishBtn.addEventListener('click', () => {
-    const list = store.get('wishlist', []);
-    const saved = list.includes(product.id);
-    store.set('wishlist', saved ? list.filter((x) => x !== product.id) : [...list, product.id]);
-    paint();
-    showToast(saved ? '已取消追蹤' : '已加入追蹤');
-  });
-
   card.querySelector('.add-cart-btn').addEventListener('click', () => addToCart(product.id));
-  paint();
   return card;
 }
 
