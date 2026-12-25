@@ -1,3 +1,5 @@
+@import url("./font.css");
+
 :root {
   --bg:          #1E1D1A;   /* 底色 */
   --surface:     #141412;   
