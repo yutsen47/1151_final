@@ -1,0 +1,135 @@
+/* checkout.css 精簡版 */
+
+.nocturne .checkout-page {
+  width: min(760px, 100% - 2 * var(--gutter));
+  margin: 60px auto 100px;
+}
+
+.nocturne .checkout-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: 0.14em;
+  margin-bottom: 32px;
+}
+
+/* 結帳卡片（解決原本白底看不清文字的問題） */
+.nocturne .checkout-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.nocturne .checkout-box h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 商品列表 */
+.nocturne .order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 12px;
+  border-bottom: 1px solid #2a282e;
+}
+
+/* 總金額 */
+.nocturne .order-total {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.nocturne .order-total span {
+  font-size: 1.35rem;
+  color: #edbac4;
+}
+
+/* 附註文字 */
+.nocturne .checkout-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* 簡易表單欄位 */
+.nocturne .checkout-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.nocturne .checkout-form input,
+.nocturne .checkout-form select {
+  width: 100%;
+  padding: 10px 14px;
+  background: #121115;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.nocturne .checkout-form input:focus,
+.nocturne .checkout-form select:focus {
+  outline: none;
+  border-color: var(--silver);
+}
+/* 1. 讓整個結帳內容置中、不要貼邊 */
+.nocturne main {
+  width: min(760px, 100% - 2 * var(--gutter));
+  margin: 48px auto 100px;
+}
+
+/* 2. 訂購人資料表單：改成直排深色質感 */
+.nocturne form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.nocturne form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nocturne form input,
+.nocturne form select,
+.nocturne form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--paper);
+}
+
+.nocturne form input:focus,
+.nocturne form select:focus,
+.nocturne form textarea:focus {
+  outline: none;
+  border-color: var(--silver);
+}
+
+/* 3. 送出訂單按鈕 */
+.nocturne form button[type="submit"] {
+  justify-self: center;
+  min-width: 200px;
+  min-height: 48px;
+  margin-top: 12px;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+}
+
+.nocturne form button[type="submit"]:hover {
+  background: #99283a;
+}

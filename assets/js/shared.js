@@ -132,8 +132,11 @@ function initCart() {
   });
 
   $('#checkout-btn').addEventListener('click', () => {
-    // TODO: 換成你的結帳流程
-    showToast(getCart().length ? '結帳功能製作中' : '購物車是空的', true);
+    if (!getCart().length) {
+      showToast('購物車是空的', true);
+      return;
+    }
+    window.location.href = '../cart/cart.html';
   });
 
   renderCart();
