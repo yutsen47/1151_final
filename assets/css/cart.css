@@ -1,108 +1,134 @@
-.cart-page {
-  max-width: 960px;
-  margin: 56px auto;
-  padding: 0 20px;
+.nocturne .cart-page {
+  width: min(920px, 100% - 2 * var(--gutter));
+  margin: 56px auto 96px;
+  padding: clamp(28px, 4vw, 48px);
   min-height: 55vh;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
-.page-title {
+.nocturne .page-title {
   font-size: 1.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-align: center;
   margin-bottom: 36px;
+  color: var(--paper);
 }
 
-.cart-table {
+.nocturne .cart-table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 28px;
 }
 
-.cart-table th,
-.cart-table td {
+.nocturne .cart-table thead tr {
+  background: transparent;
+}
+
+.nocturne .cart-table th,
+.nocturne .cart-table td {
   padding: 14px 10px;
   text-align: center;
-  border-bottom: 1px solid #d9d9d9;
+  border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
 
-.cart-table th {
+.nocturne .cart-table th {
   font-weight: 500;
-  border-top: 1px solid #111;
-  border-bottom: 1px solid #111;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.cart-table .qty-btn,
-.cart-table .remove-btn {
+.nocturne .cart-table .qty-btn,
+.nocturne .cart-table .remove-btn {
   background: transparent;
-  border: 1px solid #888;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
   padding: 4px 10px;
   cursor: pointer;
   font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.cart-table .qty-btn:hover,
-.cart-table .remove-btn:hover {
-  background: #111;
+.nocturne .cart-table .qty-btn:hover,
+.nocturne .cart-table .remove-btn:hover {
+  background: var(--wine);
   color: #fff;
-  border-color: #111;
+  border-color: var(--wine);
 }
 
-.cart-total {
+.nocturne .cart-total {
   text-align: right;
   font-size: 1.15rem;
+  color: var(--muted);
   margin-bottom: 24px;
 }
 
-.cart-total #totalPrice {
+.nocturne .cart-total #totalPrice {
   margin-left: 6px;
   font-size: 1.35rem;
   font-weight: 600;
+  color: var(--paper);
 }
 
-.to-products {
+.nocturne .to-products {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
 }
 
-.to-products .btn-outline,
-.to-products .btn-black {
-  display: inline-block;
+.nocturne .to-products .btn-outline,
+.nocturne .to-products .btn-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 11px 28px;
+  border-radius: 3px;
   text-decoration: none;
   letter-spacing: 0.08em;
-  border: 1px solid #111;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.to-products .btn-outline {
-  background: #fff;
-  color: #111;
+.nocturne .to-products .btn-outline {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
 }
 
-.to-products .btn-outline:hover {
-  background: #f3f3f3;
+.nocturne .to-products .btn-outline:hover {
+  border-color: var(--paper);
+  background: rgba(239, 235, 230, 0.08);
 }
 
-.to-products .btn-black {
-  background: #111;
+.nocturne .to-products .btn-black {
+  background: var(--wine);
   color: #fff;
+  border: 1px solid var(--wine);
 }
 
-.to-products .btn-black:hover {
-  background: #fff;
-  color: #111;
+.nocturne .to-products .btn-black:hover {
+  background: #99283a;
+  border-color: #99283a;
 }
 
 @media (max-width: 640px) {
-  .cart-table th,
-  .cart-table td {
+  .nocturne .cart-page {
+    padding: 22px 16px;
+    margin: 32px auto 64px;
+  }
+
+  .nocturne .cart-table th,
+  .nocturne .cart-table td {
     padding: 10px 6px;
     font-size: 0.9rem;
   }
 
-  .to-products {
+  .nocturne .to-products {
     flex-direction: column;
     text-align: center;
   }

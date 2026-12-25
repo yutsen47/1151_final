@@ -1,9 +1,22 @@
-/* checkout.css 精簡版 */
-
 .nocturne .checkout-page {
   width: min(760px, 100% - 2 * var(--gutter));
   margin: 60px auto 100px;
 }
+
+.nocturne main { 
+  width: min(920px, 100% - 2 * var(--gutter));
+  margin: 56px auto 96px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--surface);      
+  border: 1px solid var(--line);   
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.nocturne table thead tr {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  }
 
 .nocturne .checkout-title {
   text-align: center;
@@ -12,7 +25,6 @@
   margin-bottom: 32px;
 }
 
-/* 結帳卡片（解決原本白底看不清文字的問題） */
 .nocturne .checkout-box {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -28,7 +40,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* 商品列表 */
 .nocturne .order-item {
   display: flex;
   justify-content: space-between;
@@ -37,7 +48,6 @@
   border-bottom: 1px solid #2a282e;
 }
 
-/* 總金額 */
 .nocturne .order-total {
   text-align: right;
   margin-top: 20px;
@@ -50,7 +60,7 @@
   color: #edbac4;
 }
 
-/* 附註文字 */
+
 .nocturne .checkout-note {
   margin-top: 20px;
   padding-top: 14px;
@@ -59,7 +69,6 @@
   color: var(--muted);
 }
 
-/* 簡易表單欄位 */
 .nocturne .checkout-form {
   display: grid;
   gap: 16px;
@@ -80,13 +89,12 @@
   outline: none;
   border-color: var(--silver);
 }
-/* 1. 讓整個結帳內容置中、不要貼邊 */
+
 .nocturne main {
   width: min(760px, 100% - 2 * var(--gutter));
   margin: 48px auto 100px;
 }
 
-/* 2. 訂購人資料表單：改成直排深色質感 */
 .nocturne form {
   display: grid;
   gap: 16px;
@@ -118,7 +126,6 @@
   border-color: var(--silver);
 }
 
-/* 3. 送出訂單按鈕 */
 .nocturne form button[type="submit"] {
   justify-self: center;
   min-width: 200px;
