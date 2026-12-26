@@ -12,7 +12,7 @@ function setupAd() {
     adName.textContent = card.querySelector("h3").textContent;
     adName.setAttribute("href", card.getAttribute("href"));
   }
-
+/* 我問ai怎麼做按鈕，他告訴我這個方法。 */
   function updateControl() {
     control.classList.toggle("paused", paused);
     control.setAttribute("aria-label", paused ? "播放輪播" : "暫停輪播");

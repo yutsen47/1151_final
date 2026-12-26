@@ -1,7 +1,6 @@
 /* 首頁 */
 .nocturne .home .site-header {
   margin-bottom: calc(-1 * var(--nav-height));
-  background: #020203de;
 }
 .nocturne .home-section {
   margin-top: clamp(108px, 16.67vw, 240px);
@@ -174,6 +173,7 @@
 .nocturne .view-all .icon {
   width: 16px;
 }
+/* 我問ai怎麼做卡片輪播，他告訴我這個方法。 */
 .nocturne .slider {
   --gap: clamp(18px,2.22vw,32px);
   display: grid;

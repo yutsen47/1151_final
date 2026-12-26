@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>首頁｜NOCTURNE Gothic Atelier</title>
+  <title>首頁 | NOCTURNE</title>
   <meta name="description" content="NOCTURNE 哥德風格飾品。探索戒指、項鍊、耳環、胸針、皮帶扣、鼻環與髮飾。">
-  <link rel="icon" href="assets/image/L01.png">
+  <link rel="icon" type="image/png" href="assets/image/L01.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
 </head>
@@ -65,13 +65,14 @@
         <button class="icon-btn" type="button" id="search-open" aria-label="搜尋商品" aria-haspopup="dialog" aria-controls="product-search">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
         </button>
-        <a class="icon-btn" href="pages/products/product_v.html?cart=open" aria-label="購物車">
+        <a class="icon-btn" id="cart-btn" href="pages/cart/cart.html" aria-label="購物車">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5L7 15h12l2.5-9H5M7 15l-1 3h13"/><circle cx="8" cy="21" r=".9"/><circle cx="18" cy="21" r=".9"/></svg>
+          <span id="cart-count" hidden></span>
         </a>
       </div>
     </div>
   </header>
-
+/*我問ai怎麼做商品搜尋，他告訴我這個方法。*/
   <!-- 商品搜尋 -->
   <dialog id="product-search" aria-labelledby="search-title">
     <div class="search-head">
@@ -501,6 +502,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/search.js"></script>
+  <script src="assets/js/shared.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
 </html>

@@ -35,13 +35,6 @@ nav.addEventListener("focusout", event => {
 });
 
 // 頁尾的 LINE 提示
-const lineButton = document.getElementById("line-button");
-const toast = document.getElementById("toast");
-let lineTimer;
-lineButton.onclick = function () {
-  clearTimeout(lineTimer);
-  toast.textContent = "LINE 尚未開放";
-  lineTimer = setTimeout(function () {
-    toast.textContent = "";
-  }, 2600);
+document.getElementById("line-button").onclick = function () {
+  showToast("LINE 尚未開放");
 };

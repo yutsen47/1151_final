@@ -1,6 +1,8 @@
 @import url("./font.css");
+/* 我最後有請ai幫我把全站字體、色系、footer和導覽列依我一開始做好的統一 */
+/* 圖片都是將腦中想法描述過後請chat gpt生成的 */
 
-/* 全站色彩與字級 */
+/* 我請ai幫我把我挑好的色碼與字級改成易於管理和維護的方式，不然這麼多色碼很容易搞混。 */
 html.nocturne {
   color-scheme: dark;
   --ink: #0B0B0D;
@@ -9,9 +11,12 @@ html.nocturne {
   --muted: #bbb6b6;
   --line: #363439;
   --wine: #812130;
+  --rose: #edbac4;
+  --wine-hover: #99283a;
   --silver: #969298;
   --gutter: clamp(1.25rem, 5.56vw, 5rem);
   --nav-height: 4rem;
+  --nav-bg: #020203de;
 }
 .nocturne * {
   box-sizing: border-box;
@@ -22,7 +27,7 @@ html.nocturne {
 }
 .nocturne body {
   margin: 0;
-  background: var(--ink);
+  background: var(--bg, var(--ink));
   color: var(--paper);
   font: 1rem/1.8 var(--font-main);
 }
@@ -193,7 +198,7 @@ html.nocturne {
   position: sticky;
   z-index: 20;
   top: 0;
-  background: #050507f5;
+  background: var(--surface-mid, var(--nav-bg));
   border-bottom: 1px solid #ffffff08;
 }
 .nocturne .header-inner {
@@ -384,7 +389,9 @@ html.nocturne {
   color: var(--ink);
   z-index: 24;
   border-radius: 5px;
-  white-space: nowrap;
+  max-width: calc(100% - 2rem);
+  width: max-content;
+  text-align: center;
 }
 
 @media (max-width: 1020px) {
@@ -539,6 +546,7 @@ html.nocturne {
   }
 }
 
+/*我問ai怎麼做商品搜尋，他告訴我這個方法。*/
 /* 商品搜尋 */
 html.nocturne:has(#product-search[open]) {
   overflow: hidden;
@@ -806,12 +814,108 @@ html.nocturne:has(#product-search[open]) {
     overflow: visible;
   }
 }
-.dropdown-menu a {
-  padding: 8px 14px;
+/* 區隔「獨立新頁面」的連結 */
+@media (min-width: 761px) {
+  .nocturne .drop-links a[href*="team.html"] {
+    border-top: 1px solid var(--line);
+    margin-top: 4px;
+    padding-top: 10px;
+  }
 }
-/* 區隔「獨立新頁面」的連結 */˙
-.dropdown-menu a[href*="team.html"] {
-  border-top: 1px solid var(--line);
-  margin-top: 4px;
-  padding-top: 10px;
+
+.nocturne .page-heading {
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+.nocturne .page-heading .kicker {
+  margin-top: 8px;
+}
+.nocturne .page-heading .ornament {
+  margin-top: 17px;
+}
+.nocturne .rose-page .rose-content {
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  padding: clamp(56px, 6vw, 96px) var(--gutter) clamp(72px, 8vw, 128px);
+  background: var(--ink) url("../image/BG03.png") top center / 100% auto repeat-y;
+}
+.nocturne .member .rose-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.nocturne #cart-count {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  min-width: 17px;
+  padding-inline: 4px;
+  color: var(--paper);
+  background: var(--wine);
+  font-size: .7rem;
+  line-height: 17px;
+  border-radius: 20px;
+  text-align: center;
+}
+html.nocturne:has(#cart-drawer[open]) {
+  overflow: hidden;
+}
+.nocturne #cart-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 465px);
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--ink);
+  padding: 0 clamp(16px, 4vw, 30px);
+  color: var(--paper);
+  font: inherit;
+}
+.nocturne #cart-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: show-search .22s ease-out;
+}
+.nocturne #cart-drawer::backdrop { background: rgb(0 0 0 / 65%); }
+.nocturne .drawer-header, .nocturne .drawer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 22px;
+  gap: 10px;
+}
+.nocturne .drawer-header { border-bottom: 1px solid var(--line); }
+.nocturne .drawer-footer { border-top: 1px solid var(--line); }
+.nocturne .drawer-footer .btn { padding-inline: 18px; }
+.nocturne #drawer-close { width: 40px; height: 40px; }
+.nocturne #drawer-body { flex: 1; overflow-y: auto; }
+.nocturne .cart-empty { padding: 48px 0; color: var(--muted); text-align: center; }
+.nocturne .cart-item {
+  display: grid;
+  grid-template-columns: 76px 1fr 34px;
+  grid-template-rows: auto auto;
+  gap: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
+  font-size: .94rem;
+}
+.nocturne .cart-item-img { width: 76px; grid-row: 1/3; aspect-ratio: 4/5; object-fit: cover; }
+.nocturne .cart-item-price { font-size: .88rem; color: var(--muted); }
+.nocturne .cart-qty { grid-column: 2; display: flex; align-items: center; gap: 12px; }
+.nocturne .cart-qty .qty-btn { width: 32px; height: 32px; border: 1px solid var(--line); }
+.nocturne .cart-remove { grid-area: 1/3; height: 34px; color: var(--muted); }
+.nocturne .cart-qty button:hover, .nocturne .cart-remove:hover { color: var(--rose); }
+.nocturne #toast.error { color: var(--paper); background: var(--wine); }
+@media (min-width: 761px) and (max-width: 930px) {
+  .nocturne #nav > a, .nocturne #nav summary { padding-inline: .72rem; }
+}
+@media (max-width: 480px) {
+  .nocturne .drop-links a { font-size: .88rem; padding-inline: 7px; }
+  .nocturne .footer-body { gap: 28px 12px; }
+  .nocturne .footer-body nav a { font-size: .83rem; }
 }

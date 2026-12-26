@@ -16,6 +16,7 @@ function saveUsers(users) {
 }
 
 function showPage() {
+  updateMemberLabel();
   var current = localStorage.getItem("currentUser");
   var users = getUsers();
 

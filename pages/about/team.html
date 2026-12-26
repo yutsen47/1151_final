@@ -1,64 +1,157 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="nocturne">
+<html lang="zh-Hant-TW" class="nocturne">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>組員介紹與心得｜NOCTURNE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>組員介紹與心得 | NOCTURNE</title>
+  <link rel="icon" type="image/png" href="../../assets/image/L01.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/aboutus.css">
 </head>
-<body>
-  
+<body class="rose-page team">
+  <a class="skip" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
-      <a href="../../index.html" class="logo">NOCTURNE</a>
-
-      <nav id="nav" aria-label="主導覽列">
-        <a href="../../index.html">首頁</a>
-        <a href="../products/product_v.html">所有商品</a>
-        <a href="aboutus.html">關於我們</a>
-        <a href="../guide/shipping.html">購物指南</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="開啟選單" aria-controls="nav" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+      <a class="logo" href="../../index.html" aria-label="NOCTURNE 首頁">
+        <img src="../../assets/image/L01.png" width="48" height="48" alt="">
+      </a>
+      <nav id="nav" aria-label="主選單">
+        <a href="../../index.html#new">新品上市</a>
+        <details class="nav-drop">
+          <summary>所有商品 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="../products/product_v.html?category=all">查看全部</a>
+            <a href="../products/product_v.html?category=R">戒指</a>
+            <a href="../products/product_v.html?category=N">項鍊</a>
+            <a href="../products/product_v.html?category=E">耳環</a>
+            <a href="../products/product_v.html?category=B">胸針</a>
+            <a href="../products/product_v.html?category=BK">皮帶扣</a>
+            <a href="../products/product_v.html?category=NR">鼻環</a>
+            <a href="../products/product_v.html?category=H">髮飾</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>購物指南 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="../guide/shipping.html">配送方式</a>
+            <a href="../guide/returns.html">退換貨政策</a>
+            <a href="../guide/size.html">尺寸指南</a>
+            <a href="../guide/faq.html">常見問題</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>關於我們 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="drop-links">
+            <a href="../about/aboutus.html">品牌故事</a>
+            <a href="../about/aboutus.html#workshop">品牌工坊</a>
+            <a href="../about/aboutus.html#contact">聯絡我們</a>
+            <a href="../about/aboutus.html#careers">人才招募</a>
+            <a href="../about/team.html">組員介紹與心得</a>
+          </div>
+        </details>
       </nav>
-
       <div class="header-actions">
-        <a href="../member/member.html" class="member-link">
+        <a class="member-link" href="../member/member.html" aria-label="會員登入">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            <circle cx="12" cy="7.5" r="4"/>
+            <path d="M4 21v-1.2a8 6 0 0 1 16 0V21"/>
           </svg>
-          <span>會員</span>
+          <span id="member-label">會員登入</span>
         </a>
-        <a href="../products/product_v.html?cart=open" class="icon-btn" aria-label="購物車">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 01-8 0"/>
-          </svg>
+        <button class="icon-btn" type="button" id="search-open" aria-label="搜尋商品" aria-haspopup="dialog" aria-controls="product-search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <a class="icon-btn" id="cart-btn" href="../cart/cart.html" aria-label="購物車">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5L7 15h12l2.5-9H5M7 15l-1 3h13"/><circle cx="8" cy="21" r=".9"/><circle cx="18" cy="21" r=".9"/></svg>
+          <span id="cart-count" hidden></span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="about-container">
-      <section class="about-section">
-        <h2>組員介紹與心得</h2>
-        <p class="gray-text">NOCTURNE 專案分工與製作心得。</p>
-      </section>
+  <dialog id="product-search" aria-labelledby="search-title">
+    <div class="search-head">
+      <div class="search-title-row">
+        <h2 id="search-title">搜尋商品</h2>
+        <span lang="en" aria-hidden="true">Search</span>
+        <button class="icon-btn" id="search-close" type="button" aria-label="關閉搜尋">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <form role="search" class="search-field">
+        <button class="icon-btn" type="submit" aria-label="查看搜尋結果">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <label for="search-word" class="sr-only">商品名稱、編號、分類或材質</label>
+        <input id="search-word" type="search" enterkeyhint="search" placeholder="搜尋品名、編號或材質"
+               autocomplete="off" maxlength="80" spellcheck="false" aria-controls="search-list" autofocus>
+        <button class="icon-btn" id="search-clear" type="button" aria-label="清除輸入" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="search-types" role="group" aria-label="依商品分類篩選">
+        <button type="button" value="" aria-pressed="true">全部</button>
+        <button type="button" value="R" aria-pressed="false">戒指</button>
+        <button type="button" value="N" aria-pressed="false">項鍊</button>
+        <button type="button" value="E" aria-pressed="false">耳環</button>
+        <button type="button" value="B" aria-pressed="false">胸針</button>
+        <button type="button" value="BK" aria-pressed="false">皮帶扣</button>
+        <button type="button" value="NR" aria-pressed="false">鼻環</button>
+        <button type="button" value="H" aria-pressed="false">髮飾</button>
+      </div>
+      <div class="search-summary">
+        <p id="search-count" role="status" aria-atomic="true"></p>
+        <button id="search-reset" type="button" hidden>清除條件</button>
+      </div>
+    </div>
+    <div class="search-scroll">
+      <ul id="search-list" aria-label="商品搜尋結果"></ul>
+      <div class="search-empty" hidden>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <h3>找不到符合的商品</h3>
+        <p>換個詞試試，或清除條件再找一次。</p>
+      </div>
+    </div>
+    <template id="search-item">
+      <li>
+        <a class="search-hit">
+          <img alt="" width="84" height="105" loading="lazy" decoding="async">
+          <span class="hit-info">
+            <span class="hit-meta"><span class="hit-code"></span><span class="hit-tag"></span></span>
+            <span class="hit-name"></span>
+            <span class="hit-material"></span>
+            <span class="hit-price"></span>
+          </span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        </a>
+      </li>
+    </template>
+  </dialog>
 
-      <section class="about-section">
-        <div class="info-card">
-          <h3>組員：李映璇｜學號：11444120</h3>
-          <p>負責：首頁(index)、常見問題(faq)、退換貨政策(returns)、配送方式(shipping)、尺寸指南(size)、共用導覽列與、guide.css、style.css</p>
+  <main id="main" class="rose-content">
+    <div class="heading page-heading">
+      <h1 class="section-title">組員介紹與心得</h1>
+      <p class="kicker" lang="en">Our team</p>
+      <div class="ornament" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="about-container">
+
+      <div class="team-list">
+        <article class="info-card">
+          <h2>李映璇 <span>學號：11444120</span></h2>
+          <p>負責：首頁(index)、常見問題(faq)、退換貨政策(returns)、配送方式(shipping)、尺寸指南(size)、共用導覽列與、font.css、style.css、全站視覺風格統一</p>
           <p class="gray-text">心得：<br>
             在做這個網頁之前我真的不知道想做出一個好看+功能齊全+順手的網站會這麼難。<br><br>
             平常上課的時候做的都是基礎的短短的練習，讓我們可以有底子和邏輯去規劃一個網站，真正實操起來就會發現我距離我想呈現出來那種很有設計感的的網站還有很遠的路要走。<br><br>
             之前老師有出過幾個討論區讓我們去觀摩一些印象深刻的或B2C網站，我邊做這個網頁就邊回想起我當初查過的那些網站，我做出來的跟他們的差距真的不是一星半點。我有很多想要做出來的效果都是跟AI反覆溝通很多次才知道說要怎麼做的，我覺得會這樣首先是因為我沒有在一開始就很精確地描述出我想要的畫面，其次是我不知道那些功能究竟叫甚麼名字，導致了我建構出這些頁面的時候卡住超級無敵多次，進度也很慢。說實在話想要把頁面做的完整真的不是只有想法而已，自己身上的技能也要跟上，不然根本實現不出來，只是在腦中的藍圖卻沒辦法展示真的非常非常可惜，會感覺心裡很不暢快。<br><br>
-            細說這次專案，我覺得js是最難的。做到一半我真的不經感嘆我腦子裡的東西還是太少了，只能一直上網查查查，不過可能也是因為這樣，演算法最近開始在社群媒體上推送給我很多前輩們做出來的酷網站，無論是互動方式、動效、版面安排或是設計風格都蠻吸引人的，我也因此開了我的眼界。未來我想做出很多不同風格的網站，譬如：復古的y2k(面向選物店)、很俐落乾淨有未來感的(面向3c產品)、畫面精美互動性強的(可以留給自己當作品集用)。雖然這次專案我做得跌跌撞撞，但是我不會也不想就此停下腳步，因為我發現還有太多酷炫新奇的網頁設計技能等著我去學，我想把他們都呈現出來，有朝一日寫出一個大家都會用的到、且大家都盛讚的網頁。</p>
-        </div>
+            細說這次專案，我覺得js是最難的，有超多js要寫，很多部份我真的查老師的教材資料查到要死了，也真的不經感嘆我腦子裡的東西還是太少了，教材沒有就只能一直上網查查查，不過可能也是因為這樣，演算法最近開始在社群媒體上推送給我很多前輩們做出來的酷網站，無論是互動方式、動效、版面安排或是設計風格都蠻吸引人的，我也因此開了我的眼界。未來我想做出很多不同風格的網站，譬如：復古的y2k(面向選物店)、很俐落乾淨有未來感的(面向3c產品)、畫面精美互動性強的(可以留給自己當作品集用)。雖然這次專案我做得跌跌撞撞，但是我不會也不想就此停下腳步，因為我發現還有太多酷炫新奇的網頁設計技能等著我去學，我想把他們都呈現出來，有朝一日寫出一個大家都會用的到、且大家都盛讚的網頁。</p>
+        </article>
 
-        <div class="info-card">
-          <h3>組員：李靜柔｜學號：11444122</h3>
+        <article class="info-card">
+          <h2>李靜柔 <span>學號：11444122</span></h2>
           <p>負責：會員登入及會員中心介面、購物車和結帳頁面製作、關於我們頁面、組員介紹和心得頁面、檔案整理</p>
           <p class="gray-text">
             心得：<br>
@@ -66,54 +159,96 @@
             而在開發的過程中，對我來說比較困難的是變數和函式的命名，因為以前寫程式時比較沒有特別注意命名，但隨著程式越寫越多，如果名字取得太隨便，後面就很容易看不懂，加上自己的英文能力有限，常常需要用翻譯工具找適合的單字，後來透過 AI 的建議，也慢慢學會怎麼取比較有意義、容易理解的名稱。<br><br>
             真正開始動手做網頁後，才發現很多功能沒有想像中簡單，尤其是一些比較複雜的程式邏輯，常常會卡住不知道問題出在哪裡，這時候就只能一邊查資料、一邊請 AI 協助找錯，再慢慢理解程式為什麼要這樣寫。雖然到現在還有一些地方可以繼續調整和優化，但回頭看從一開始完全不知道怎麼下手，到後來能把各個頁面和功能慢慢完成、串接起來，真的很有成就感，而這次專案也讓我發現，自己其實比原本想像中學會了更多東西。
           </p>
-        </div>
+        </article>
 
-        <div class="info-card">
-          <h3>組員：邱聿岑｜學號：11244147</h3>
+        <article class="info-card">
+          <h2>邱聿岑 <span>學號：11244147</span></h2>
           <p>負責：商品瀏覽頁、商品詳情頁的功能</p>
           <p class="gray-text">心得：<br>
             本次專案後更加了解如何應用HTML、CSS、JS等程式語言。從構想排版、製作頁面、添加功能、到最後實際應用，都耗費許多時間討論及製作，過程中也遇到很多想製作但製作不出來的部分。
             這次專案讓我收穫許多，從構想到完成，培養了我創意思考及實際操作的能力，這次專案經驗讓我知道自己的不足，知道該如何精進自己。</p>
-        </div>
-        
-      </section>
+        </article>
+
+                <article class="info-card">
+          <h2>簡揚軒 <span>學號：11144263</span></h2>
+          <p>負責：</p>
+          <p class="gray-text">心得：<br></p>
+        </article>
+
+
+      </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-body">
-        <div class="footer-intro">
-          <div class="signature">
-            <span>NOCTURNE</span>
-          </div>
-          <p>暗黑系 925 純銀與天然礦石手作飾品。</p>
-        </div>
-        <nav aria-label="品牌資訊">
-          <h2>關於品牌</h2>
-          <a href="aboutus.html">品牌故事</a>
-          <a href="aboutus.html#workshop">品牌工坊</a>
-          <a href="aboutus.html#careers">人才招募</a>
-          <a href="team.html">團隊成員介紹</a>
-        </nav>
-        <nav aria-label="購物指南">
-          <h2>顧客服務</h2>
-          <a href="../guide/shipping.html">購物指南</a>
-          <a href="aboutus.html#contact">服務條款</a>
-          <a href="../member/member.html">會員中心</a>
-        </nav>
-        <div class="contact">
-          <h2>聯絡我們</h2>
-          <a href="mailto:service@nocturne.com">service@nocturne.com</a>
-          <p>LINE：@nocturne_jewelry</p>
-          <p>IG：@nocturne.silver</p>
+  <footer class="site-footer wrap">
+    <div class="footer-body">
+      <div class="footer-intro">
+        <a class="signature" href="../../index.html" aria-label="NOCTURNE 首頁">
+          <img src="../../assets/image/nocturne.svg" width="578" height="102" alt="NOCTURNE">
+          <span>Gothic Atelier</span>
+        </a>
+        <p>哥德銀飾與配件<br>材質與尺寸請見各款商品說明。</p>
+        <div class="social" role="group" aria-label="社群平台">
+          <a class="social-link" href="https://www.instagram.com/nocturnegothic925/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（另開視窗）" title="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.2"/>
+              <circle cx="12" cy="12" r="4.6"/>
+              <circle cx="17.7" cy="6.4" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/profile.php?id=61597895487899" target="_blank" rel="noopener noreferrer" aria-label="Facebook（另開視窗）" title="Facebook">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.8 22v-9h3.1l.5-3.6h-3.6V7c0-1.1.3-1.9 1.8-1.9h2V2a23 23 0 0 0-2.9-.2C11.8 1.8 10 3.5 10 6.7v2.7H6.8V13H10v9z"/>
+            </svg>
+          </a>
+          <button class="social-link" id="line-button" type="button" aria-label="LINE 尚未開放" title="LINE 尚未開放">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 10.5c0-4.4-4.5-8-10-8s-10 3.6-10 8c0 4 3.6 7.3 8.3 7.9.7.1.9.4.8 1.1l-.4 1.9c-.1.5.2.7.7.5 2.1-.8 6.4-4.1 8.2-6.1 1.6-1.7 2.4-3.3 2.4-5.3z"/>
+              <path d="M6.1 8.9v3.4h1.8m1.4-3.4v3.4m1.6 0V8.9l2.5 3.4V8.9m4.3 0h-2.4v3.4h2.4m-2.3-1.7h2" stroke-width="1.05"/>
+            </svg>
+          </button>
+          <a class="social-link" href="https://pin.it/6ezRPlNZI" target="_blank" rel="noopener noreferrer" aria-label="Pinterest（另開視窗）" title="Pinterest">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.7"/>
+              <path d="M8.2 20.7c1-2.4 1.7-5.4 2.3-8-.8-2.5.2-4.1 1.6-4.1 2 0 1 2.7.4 4.6-.5 1.8 1.9 2.7 3.4 1.2 1.6-1.6 2-5.6-.6-7.1-3.5-2.1-8.6 0-8.6 4.2 0 1.3.4 2.2 1.1 2.9"/>
+            </svg>
+          </a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <small>© 2026 NOCTURNE</small>
+      <nav aria-label="購物指南">
+        <h2>購物指南</h2>
+        <a href="../guide/shipping.html">配送方式</a>
+        <a href="../guide/returns.html">退換貨政策</a>
+        <a href="../guide/size.html">尺寸指南</a>
+        <a href="../guide/faq.html">常見問題</a>
+      </nav>
+      <nav aria-label="關於我們">
+        <h2>關於我們</h2>
+        <a href="../about/aboutus.html">品牌故事</a>
+        <a href="../about/aboutus.html#workshop">品牌工坊</a>
+        <a href="../about/aboutus.html#contact">聯絡我們</a>
+        <a href="../about/aboutus.html#careers">人才招募</a>
+        <a href="../about/team.html">組員介紹與心得</a>
+      </nav>
+      <div class="contact">
+        <h2>客服資訊</h2>
+        <p>週一至週五 11:00–18:00（台灣時間）</p>
+        <a href="mailto:nocturnegothic925@gmail.com">nocturnegothic925@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 NOCTURNE Gothic Atelier　課程展示網站</small>
+      <div class="payments" aria-label="付款方式">
+        <span>VISA</span><span>◉◉&nbsp; Mastercard</span><span>LINE Pay</span><span>◇&nbsp; 貨到付款</span>
       </div>
     </div>
   </footer>
 
+  <p id="toast" role="status"></p>
+
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/search.js"></script>
+  <script src="../../assets/js/shared.js"></script>
 </body>
 </html>

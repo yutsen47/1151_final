@@ -41,7 +41,7 @@ function setupProductSearch() {
       const tag = product.tag || "";
       const material = product.spec ? product.desc + " · " + product.spec : product.desc;
 
-      row.querySelector("a").href = new URL("products/product_d.html?id=" + product.code, siteRoot).href;
+      row.querySelector("a").href = new URL("pages/products/product_d.html?id=" + product.code, siteRoot).href;
       row.querySelector("img").src = product.img;
       row.querySelector(".hit-code").textContent = product.code;
       row.querySelector(".hit-name").textContent = product.name;

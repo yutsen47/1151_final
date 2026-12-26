@@ -35,15 +35,23 @@ function findProduct(id) {
   return getAllProducts().find((p) => p.id === Number(id) || p.code === code);
 }
 
+const isProductPage = Boolean($('#product-sections') || $('#pd-main-img'));
+
 /*提示訊息*/
 let toastTimer;
 function showToast(message, isError = false) {
   const toast = $('#toast');
   if (!toast) return;
   toast.textContent = message;
-  toast.className = isError ? 'show error' : 'show';
+  if (isProductPage) {
+    toast.className = isError ? 'show error' : 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.className = ''), 2000);
+    return;
+  }
+  toast.classList.toggle('error', isError);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (toast.className = ''), 2000);
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2300);
 }
 
 /*購物車*/
@@ -52,6 +60,7 @@ const getCart = () => store.get('cart', []);
 function saveCart(cart) {
   store.set('cart', cart);
   renderCart();
+  if (!isProductPage) document.dispatchEvent(new Event('cartchange'));
 }
 
 function addToCart(id, qty = 1) {
@@ -67,7 +76,7 @@ function addToCart(id, qty = 1) {
 
 function changeQty(id, diff) {
   const cart = getCart()
-    .map((i) => (i.id === id ? { ...i, qty: i.qty + diff } : i))
+    .map((i) => (i.id === id ? { ...i, qty: isProductPage ? i.qty + diff : Math.min(99, i.qty + diff) } : i))
     .filter((i) => i.qty > 0);
   saveCart(cart);
 }
@@ -78,10 +87,13 @@ function renderCart() {
     .filter((i) => i.product);
 
   const badge = $('#cart-count');
-  if (badge) badge.textContent = items.reduce((sum, i) => sum + i.qty, 0);
+  const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+  badge.textContent = totalQty;
+  badge.hidden = !totalQty;
+  $('#cart-btn').setAttribute('aria-label', totalQty ? '購物車，' + totalQty + ' 件' : '購物車');
 
   const body = $('#drawer-body');
-  if (!body) return;
+  if (!body || (!isProductPage && !$('#cart-drawer').open)) return;
 
   body.innerHTML = items.length
     ? items.map(({ id, qty, product }) => `
@@ -92,11 +104,11 @@ function renderCart() {
             <div class="cart-item-price">${product.price}</div>
           </div>
           <div class="cart-qty">
-            <button class="qty-btn" data-id="${id}" data-diff="-1">－</button>
+            <button class="qty-btn" data-id="${id}" data-diff="-1" aria-label="減少數量">－</button>
             <span>${qty}</span>
-            <button class="qty-btn" data-id="${id}" data-diff="1">＋</button>
+            <button class="qty-btn" data-id="${id}" data-diff="1" aria-label="增加數量">＋</button>
           </div>
-          <button class="cart-remove" data-id="${id}" data-diff="${-qty}">✕</button>
+          <button class="cart-remove" aria-label="移除商品" data-id="${id}" data-diff="${-qty}">✕</button>
         </div>`).join('')
     : '<div class="cart-empty">購物車是空的</div>';
 
@@ -104,7 +116,7 @@ function renderCart() {
   $('#cart-total').textContent = '合計 ' + formatPrice(total);
 }
 
-function initCart() {
+function initProductCart() {
   document.body.insertAdjacentHTML('beforeend', `
     <div class="drawer-overlay" id="drawer-overlay">
       <div class="cart-drawer">
@@ -121,7 +133,11 @@ function initCart() {
     </div>`);
 
   const overlay = $('#drawer-overlay');
-  $('#cart-btn')?.addEventListener('click', () => overlay.classList.add('visible'));
+  $('#cart-btn').addEventListener('click', (event) => {
+    event.preventDefault();
+    closeMenu();
+    overlay.classList.add('visible');
+  });
 
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay || e.target.id === 'drawer-close') {
@@ -142,30 +158,63 @@ function initCart() {
   renderCart();
 }
 
-/*登入*/
-function renderAuth() {
-  const name = store.get('user', null);
-  if ($('#auth-btn')) $('#auth-btn').style.display = name ? 'none' : '';
-  if ($('#user-info')) {
-    $('#user-info').hidden = !name;
-    $('#user-info').style.display = name ? 'flex' : 'none';
-  }
-  if ($('#header-username')) $('#header-username').textContent = name || '';
+function openCart() {
+  closeMenu();
+  $('#cart-drawer').showModal();
+  renderCart();
 }
 
-function initAuth() {
-  $('#auth-btn')?.addEventListener('click', () => {
-    const name = prompt('請輸入暱稱')?.trim();
-    if (!name) return;
-    store.set('user', name);
-    renderAuth();
+function initCart() {
+  document.body.insertAdjacentHTML('beforeend', `
+    <dialog id="cart-drawer" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <h2 id="drawer-title">購物車</h2>
+        <button type="button" id="drawer-close" aria-label="關閉購物車">✕</button>
+      </div>
+      <div id="drawer-body"></div>
+      <div class="drawer-footer">
+        <span id="cart-total"></span>
+        <a class="btn primary" id="checkout-btn" href="${$('#cart-btn').href}">查看購物車</a>
+      </div>
+    </dialog>`);
+
+  const drawer = $('#cart-drawer');
+  $('#cart-btn').addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openCart();
   });
-  $('#logout-btn')?.addEventListener('click', () => {
-    store.set('user', null);
-    renderAuth();
+  $('#drawer-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) {
+      drawer.close();
+    }
+    const button = event.target.closest('[data-diff]');
+    if (button) changeQty(Number(button.dataset.id), Number(button.dataset.diff));
   });
-  renderAuth();
+  function refreshCart() {
+    renderCart();
+    document.dispatchEvent(new Event('cartchange'));
+  }
+  window.addEventListener('pageshow', refreshCart);
+  window.addEventListener('storage', refreshCart);
+  renderCart();
 }
+
+/*登入*/
+function updateMemberLabel() {
+  let current = "";
+  try {
+    current = localStorage.getItem("currentUser");
+  } catch {}
+  const label = current ? "會員中心" : "會員登入";
+  document.getElementById("member-label").textContent = label;
+  document.querySelector(".member-link").setAttribute("aria-label", label);
+}
+
+updateMemberLabel();
+window.addEventListener("pageshow", updateMemberLabel);
+window.addEventListener("storage", updateMemberLabel);
 
 /*商品卡片*/
 /*商品卡片*/
@@ -192,5 +241,5 @@ function createCard(product) {
 }
 
 // 兩個商品頁都在頁尾載入這支程式，按鈕已經存在。
-if ($('#cart-btn')) initCart();
-if ($('#auth-btn')) initAuth();
+if (isProductPage) initProductCart();
+else initCart();

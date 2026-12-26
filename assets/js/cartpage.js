@@ -1,21 +1,13 @@
 (function () {
   const formatPrice = (n) => 'NT$' + Number(n || 0).toLocaleString('zh-TW');
 
-  function getCart() {
-    return store.get('cart', []);
-  }
-
-  function saveCart(cart) {
-    store.set('cart', cart);
-  }
-
-  function renderCart() {
+  function renderCartTable() {
     const tbody = $('#cartBody');
     const totalEl = $('#totalPrice');
     if (!tbody || !totalEl) return;
 
     const items = getCart()
-      .map((item) => ({ ...item, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
+      .map((item, cartIndex) => ({ ...item, cartIndex, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
       .filter((item) => item.product);
 
     if (!items.length) {
@@ -25,21 +17,22 @@
     }
 
     let total = 0;
-    tbody.innerHTML = items.map((item, index) => {
+    tbody.innerHTML = items.map((item) => {
+      const cartIndex = item.cartIndex;
       const price = toNumber(item.product.price);
       const subtotal = price * item.qty;
       total += subtotal;
       return `
         <tr>
-          <td>${escapeHTML(item.product.name)}</td>
+          <td><a class="cart-product" href="../products/product_d.html?id=${item.product.id}"><img src="${item.product.img}" alt="" width="56" height="70">${escapeHTML(item.product.name)}</a></td>
           <td>${formatPrice(price)}</td>
           <td>
-            <button type="button" class="qty-btn" data-action="dec" data-index="${index}">-</button>
-            <span style="margin: 0 8px;">${item.qty}</span>
-            <button type="button" class="qty-btn" data-action="inc" data-index="${index}">+</button>
+            <button type="button" class="qty-btn" aria-label="減少數量" data-action="dec" data-index="${cartIndex}">-</button>
+            <span class="amount">${item.qty}</span>
+            <button type="button" class="qty-btn" aria-label="增加數量" data-action="inc" data-index="${cartIndex}">+</button>
           </td>
           <td>${formatPrice(subtotal)}</td>
-          <td><button type="button" class="remove-btn" data-action="remove" data-index="${index}">移除</button></td>
+          <td><button type="button" class="remove-btn" data-action="remove" data-index="${cartIndex}">移除</button></td>
         </tr>`;
     }).join('');
 
@@ -68,7 +61,6 @@
       }
 
       saveCart(cart);
-      renderCart();
     });
   }
 
@@ -78,7 +70,7 @@
     if (!orderList || !checkoutTotal) return;
 
     const items = getCart()
-      .map((item) => ({ ...item, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
+      .map((item, cartIndex) => ({ ...item, cartIndex, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
       .filter((item) => item.product);
 
     let total = 0;
@@ -111,8 +103,7 @@
         return;
       }
 
-      store.set('cart', []);
-      renderCheckout();
+      saveCart([]);
 
       const cartBody = $('#cartBody');
       if (cartBody) cartBody.innerHTML = '';
@@ -121,8 +112,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('cartchange', () => {
+      renderCartTable();
+      renderCheckout();
+    });
     bindCartEvents();
-    renderCart();
+    renderCartTable();
     renderCheckout();
     bindCheckoutSubmit();
   });

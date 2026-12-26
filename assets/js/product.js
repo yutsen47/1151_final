@@ -9,7 +9,7 @@
   }
 
   /*基本資料*/
-  document.title = product.name + '｜NOCTURNE';
+  document.title = product.name + ' | NOCTURNE';
   $('#pd-main-img').src = product.img;
   $('#pd-main-img').alt = product.name;
   $('#pd-name').textContent = product.name;
