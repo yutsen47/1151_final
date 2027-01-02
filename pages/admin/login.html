@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="nocturne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>管理員登入 | NOCTURNE</title>
+  <link rel="icon" type="image/png" href="../../assets/image/L01.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/service.css">
+</head>
+<body class="service-page admin-login">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="service-bar">
+    <div class="bar-inner">
+      <a class="logo" href="../../index.html" aria-label="NOCTURNE 首頁"><img src="../../assets/image/L01.png" alt="" width="48" height="48"></a>
+      <div class="bar-links"><a href="../../index.html">返回首頁</a><a href="../member/member.html">會員中心</a></div>
+    </div>
+  </header>
+  <main id="main" class="narrow">
+    <div class="login-panel">
+      <div class="heading page-heading">
+        <h1 class="section-title">管理員登入</h1>
+        <p class="kicker" lang="en">Admin login</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+      </div>
+
+      <p class="notice" role="status" hidden>管理員帳號或密碼錯誤。</p>
+      <form onsubmit="event.preventDefault(); this.reset(); this.previousElementSibling.hidden=false" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="do" value="adminLogin">
+        <label>管理員帳號<input name="username" autocomplete="username" required></label>
+        <label>管理員密碼<input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit" class="btn primary">登入後台</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -277,6 +277,7 @@ const siteRoot = new URL('../../', document.currentScript.src);
 for (const category of CATEGORIES) {
   for (const sub of category.subs) {
     for (const product of sub.products) {
+      product.categoryCode = category.code;
       product.img = new URL(product.img, siteRoot).href;
     }
   }

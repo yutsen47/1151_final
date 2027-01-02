@@ -65,7 +65,7 @@
         <button class="icon-btn" type="button" id="search-open" aria-label="搜尋商品" aria-haspopup="dialog" aria-controls="product-search">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
         </button>
-        <a class="icon-btn" id="cart-link" href="../cart/cart.html" aria-label="購物車">
+        <a class="icon-btn" id="cart-btn" href="../cart/cart.html" aria-label="購物車">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5L7 15h12l2.5-9H5M7 15l-1 3h13"/><circle cx="8" cy="21" r=".9"/><circle cx="18" cy="21" r=".9"/></svg>
           <span id="cart-count" hidden></span>
         </a>
@@ -151,9 +151,9 @@
 
     <section class="checkout-form">
       <h2>訂購人資料</h2>
-      <label>姓名<input type="text" id="name" placeholder="請輸入收件人姓名" required></label>
-      <label>電話<input type="tel" id="phone" placeholder="例如 0912-345-678" required></label>
-      <label>收件地址<input type="text" id="address" placeholder="請輸入配送地址" required></label>
+      <label>姓名<input type="text" id="name" maxlength="100" placeholder="請輸入收件人姓名" required></label>
+      <label>電話<input type="tel" id="phone" maxlength="40" placeholder="例如 0912-345-678" required></label>
+      <label>收件地址<input type="text" id="address" maxlength="300" placeholder="請輸入配送地址" required></label>
       <label>付款方式
         <select id="paymentMethod">
           <option value="transfer">ATM / 銀行轉帳</option>
@@ -161,7 +161,7 @@
           <option value="card">信用卡付款</option>
         </select>
       </label>
-      <label>備註<input type="text" id="note" placeholder="戒圍需求或包裝備註（選填）"></label>
+      <label>備註<input type="text" id="note" maxlength="500" placeholder="戒圍需求或包裝備註（選填）"></label>
       <button type="button" id="submitOrderBtn" class="btn primary">送出訂單</button>
     </section>
   </main>
@@ -232,6 +232,7 @@
 
   <p id="toast" role="status"></p>
 
+  <script src="../../assets/js/demo.js"></script>
   <script src="../../assets/js/data.js"></script>
   <script src="../../assets/js/common.js"></script>
   <script src="../../assets/js/search.js"></script>

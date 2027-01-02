@@ -1,222 +1,119 @@
-var PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,20}$/;
-var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-var PHONE_REGEX = /^09\d{8}$/;
+    (function () {
+      const loginBox = document.getElementById("loginBox");
+      const registerBox = document.getElementById("registerBox");
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const loginEmail = document.getElementById("loginEmail");
+      const loginPassword = document.getElementById("loginPassword");
+      const remember = document.getElementById("rememberMe");
+      const regEmail = document.getElementById("regEmail");
+      const regPhone = document.getElementById("regPhone");
+      const regPassword = document.getElementById("regPassword");
+      const regConfirm = document.getElementById("regPasswordConfirm");
+      const agreeSync = document.getElementById("agreeSync");
+      const loginButton = document.getElementById("loginSubmitBtn");
+      const regButton = document.getElementById("regSubmitBtn");
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,20}$/;
+      const phonePattern = /^09\d{8}$/;
+      const rememberKey = "nocturneRememberedLogin";
 
-window.onload = function () {
-  showPage();
-};
-
-// AI 輔助：localStorage 讀寫與 JSON 序列化／反序列化、登入狀態切換邏輯
-function getUsers() {
-  var data = localStorage.getItem("users");
-  if (data) {
-    try {
-      return JSON.parse(data);
-    } catch (e) {
-      return {};
+      window.switchAuth = function (target) {
+        loginBox.classList.toggle("hidden", target !== "login");
+        registerBox.classList.toggle("hidden", target !== "register");
+        if (target === "login") window.validateLoginForm();
+        else window.validateRegisterForm();
+      };
+      window.togglePassword = function (id, button) {
+        const input = document.getElementById(id);
+        const visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+        button.innerText = visible ? "🙈" : "👁";
+        button.setAttribute("aria-pressed", String(visible));
+      };
+      window.validateLoginForm = function () {
+        // 原已註冊的帳號不一定是 email，舊密碼也可能只有六碼。
+        const account = loginEmail.value.trim();
+        const password = loginPassword.value;
+        const valid = account.length > 0 && account.length <= 80 &&
+          password.length >= 6 && password.length <= 128;
+        loginButton.disabled = !valid;
+        return valid;
+      };
+      window.validateRegisterForm = function () {
+        const email = regEmail.value.trim();
+        const valid = email.length <= 80 && emailPattern.test(email) &&
+          phonePattern.test(regPhone.value.trim()) && passwordPattern.test(regPassword.value) &&
+          regPassword.value === regConfirm.value && agreeSync.checked;
+        regButton.disabled = !valid;
+        return valid;
+      };
+      try {
+        const saved = localStorage.getItem(rememberKey);
+        if (saved) { loginEmail.value = saved; remember.checked = true; }
+      } catch (e) {}
+      remember.addEventListener("change", function () {
+        if (!remember.checked) {
+          try { localStorage.removeItem(rememberKey); } catch (e) {}
+        }
+      });
+      loginForm.addEventListener("submit", function (event) {
+        if (!window.validateLoginForm()) { event.preventDefault(); return; }
+        loginEmail.value = loginEmail.value.trim();
+        try {
+          if (remember.checked) localStorage.setItem(rememberKey, loginEmail.value);
+          else localStorage.removeItem(rememberKey);
+        } catch (e) {}
+      });
+      registerForm.addEventListener("submit", function (event) {
+        if (!window.validateRegisterForm()) { event.preventDefault(); return; }
+        regEmail.value = regEmail.value.trim();
+        regPhone.value = regPhone.value.trim();
+        document.getElementById("regUsername").value = regEmail.value;
+        document.getElementById("regName").value = regEmail.value.split("@")[0];
+      });
+      // 自動填入帳密及瀏覽器返回頁面時重新檢查按鈕狀態。
+      loginForm.addEventListener("change", window.validateLoginForm);
+      registerForm.addEventListener("change", window.validateRegisterForm);
+      window.addEventListener("pageshow", function () {
+        window.validateLoginForm();
+        window.validateRegisterForm();
+      });
+      window.validateLoginForm();
+      window.validateRegisterForm();
+    })();
+(() => {
+  const target = new URLSearchParams(location.search).get('next') === 'checkout'
+    ? '../cart/checkout.html' : 'profile.html';
+  if (demo.member()) return location.replace(target);
+  if (demo.get('logout')) { demo.set('logout',false); demo.notice('#loginForm','已登出會員。'); }
+  const users = demo.users();
+  const lookup = value => users.find(u => u.account === value.toLowerCase());
+  $('#loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!validateLoginForm()) return;
+    const user = lookup($('#loginEmail').value.trim());
+    const password = $('#loginPassword').value;
+    if (!user || await demo.verifier(password,user.salt) !== user.check) {
+      demo.notice('#loginForm','會員帳號或密碼錯誤。');
+      return;
     }
-  }
-  return {};
-}
-
-function saveUsers(users) {
-  localStorage.setItem("users", JSON.stringify(users));
-}
-
-function switchAuth(target) {
-  var loginBox = document.getElementById("loginBox");
-  var registerBox = document.getElementById("registerBox");
-  var memberBox = document.getElementById("memberBox");
-
-  if (loginBox) loginBox.classList.toggle("hidden", target !== "login");
-  if (registerBox) registerBox.classList.toggle("hidden", target !== "register");
-  if (memberBox) memberBox.classList.add("hidden");
-}
-
-function togglePassword(inputId, btn) {
-  var input = document.getElementById(inputId);
-  if (!input) return;
-  var isPwd = input.type === "password";
-  input.type = isPwd ? "text" : "password";
-  if (btn) btn.innerText = isPwd ? "🙈" : "👁";
-}
-
-function validateLoginForm() {
-  var emailEl = document.getElementById("loginEmail");
-  var pwdEl = document.getElementById("loginPassword");
-  var btn = document.getElementById("loginSubmitBtn");
-  if (!emailEl || !pwdEl || !btn) return;
-
-  var email = emailEl.value.trim();
-  var pwd = pwdEl.value;
-  btn.disabled = !(EMAIL_REGEX.test(email) && PASSWORD_REGEX.test(pwd));
-}
-
-function validateRegisterForm() {
-  var email = (document.getElementById("regEmail")?.value || "").trim();
-  var phone = (document.getElementById("regPhone")?.value || "").trim();
-  var pwd = document.getElementById("regPassword")?.value || "";
-  var confirmPwd = document.getElementById("regPasswordConfirm")?.value || "";
-  var agreeSync = !!document.getElementById("agreeSync")?.checked;
-
-  var isValid =
-    EMAIL_REGEX.test(email) &&
-    PHONE_REGEX.test(phone) &&
-    PASSWORD_REGEX.test(pwd) &&
-    pwd === confirmPwd &&
-    agreeSync;
-
-  var btn = document.getElementById("regSubmitBtn");
-  if (btn) btn.disabled = !isValid;
-}
-
-function showPage() {
-  if (typeof updateMemberLabel === "function") {
-    updateMemberLabel();
-  }
-
-  var current = localStorage.getItem("currentUser");
-  var users = getUsers();
-
-  var loginBox = document.getElementById("loginBox");
-  var registerBox = document.getElementById("registerBox");
-  var memberBox = document.getElementById("memberBox");
-
-  var loggedIn = Boolean(current && users[current]);
-  document.body.classList.toggle("auth-page", !loggedIn);
-  if (loggedIn) {
-    if (loginBox) loginBox.classList.add("hidden");
-    if (registerBox) registerBox.classList.add("hidden");
-    if (memberBox) memberBox.classList.remove("hidden");
-
-    var userNameEl = document.getElementById("userName");
-    var emailEl = document.getElementById("email");
-    if (userNameEl) userNameEl.innerText = current.split("@")[0];
-    if (emailEl) emailEl.value = users[current].email || current;
-  } else {
-    if (loginBox) loginBox.classList.remove("hidden");
-    if (registerBox) registerBox.classList.add("hidden");
-    if (memberBox) memberBox.classList.add("hidden");
-    validateLoginForm();
-    validateRegisterForm();
-  }
-}
-
-function register() {
-  var email = (document.getElementById("regEmail")?.value || "").trim();
-  var phone = (document.getElementById("regPhone")?.value || "").trim();
-  var pwd = document.getElementById("regPassword")?.value || "";
-  var confirmPwd = document.getElementById("regPasswordConfirm")?.value || "";
-  var subNewsletter = !!document.getElementById("subNewsletter")?.checked;
-  var agreeSync = !!document.getElementById("agreeSync")?.checked;
-
-  if (!EMAIL_REGEX.test(email)) {
-    alert("請輸入正確的電子郵件地址");
-    return;
-  }
-  if (!PHONE_REGEX.test(phone)) {
-    alert("請輸入正確的台灣手機號碼（09 開頭共 10 碼）");
-    return;
-  }
-  if (!PASSWORD_REGEX.test(pwd)) {
-    alert("密碼需為 8~20 位，且同時包含英文與數字");
-    return;
-  }
-  if (pwd !== confirmPwd) {
-    alert("兩次輸入的密碼不一致");
-    return;
-  }
-  if (!agreeSync) {
-    alert("請先勾選同意會員資料同時登入於網路商店");
-    return;
-  }
-
-  var users = getUsers();
-  if (users[email]) {
-    alert("此電子郵件已經註冊過了，請直接登入");
-    var loginEmailEl = document.getElementById("loginEmail");
-    if (loginEmailEl) loginEmailEl.value = email;
-    switchAuth("login");
-    validateLoginForm();
-    return;
-  }
-
-  users[email] = {
-    password: pwd,
-    email: email,
-    phone: phone,
-    subNewsletter: subNewsletter
-  };
-  saveUsers(users);
-  localStorage.setItem("currentUser", email);
-  alert("註冊成功");
-  showPage();
-}
-
-function login() {
-  var email = (document.getElementById("loginEmail")?.value || "").trim();
-  var pwd = document.getElementById("loginPassword")?.value || "";
-  var users = getUsers();
-
-  if (!users[email]) {
-    alert("找不到此電子郵件帳號，請先註冊");
-    return;
-  }
-
-  if (users[email].password !== pwd) {
-    alert("密碼錯誤");
-    return;
-  }
-
-  localStorage.setItem("currentUser", email);
-  showPage();
-}
-
-function logout() {
-  localStorage.removeItem("currentUser");
-  var loginEmailEl = document.getElementById("loginEmail");
-  var loginPwdEl = document.getElementById("loginPassword");
-  if (loginEmailEl) loginEmailEl.value = "";
-  if (loginPwdEl) loginPwdEl.value = "";
-  showPage();
-}
-
-function copyCode(code, btn) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).catch(function () {});
-  }
-  if (!btn) return;
-  btn.innerText = "已複製";
-  setTimeout(function () {
-    btn.innerText = "複製代碼：" + code;
-  }, 1500);
-}
-
-function saveProfile() {
-  var current = localStorage.getItem("currentUser");
-  var users = getUsers();
-  if (!current || !users[current]) return;
-
-  var emailEl = document.getElementById("email");
-  var newPwdEl = document.getElementById("newPassword");
-  var newEmail = emailEl ? emailEl.value.trim() : users[current].email || "";
-  var newPwd = newPwdEl ? newPwdEl.value : "";
-
-  if (newEmail && !EMAIL_REGEX.test(newEmail)) {
-    alert("請輸入正確的電子郵件格式");
-    return;
-  }
-  if (newPwd !== "" && !PASSWORD_REGEX.test(newPwd)) {
-    alert("新密碼需為 8~20 位，且同時包含英文和數字");
-    return;
-  }
-
-  users[current].email = newEmail;
-  if (newPwd !== "") {
-    users[current].password = newPwd;
-    if (newPwdEl) newPwdEl.value = "";
-  }
-
-  saveUsers(users);
-  alert("資料已更新");
-}
+    demo.set('member',user.id);
+    location.replace(target);
+  });
+  $('#registerForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!validateRegisterForm()) return;
+    const account = $('#regEmail').value.trim().toLowerCase();
+    if (lookup(account)) return demo.notice('#registerForm','帳號或商品編號已存在，請改用其他值。');
+    const salt = crypto.randomUUID();
+    const check = await demo.verifier($('#regPassword').value,salt);
+    users.push({id:users.length+1, account, name:account.split('@')[0], email:account, salt, check});
+    demo.set('users',users);
+    $('#registerForm').reset();
+    demo.notice('#loginForm','註冊成功，請使用新帳號登入。');
+    $('#loginEmail').value = account;
+    $('#loginPassword').value = '';
+    switchAuth('login');
+  });
+})();

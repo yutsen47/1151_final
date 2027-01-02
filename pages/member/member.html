@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/member.css">
 </head>
-<body class="rose-page member">
+<body class="rose-page member auth-page">
   <a class="skip" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
@@ -140,27 +140,33 @@
       <div class="ornament" aria-hidden="true"><i></i></div>
     </div>
 
+    
+    
+    <form id="loginForm" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="do" value="login">
+      
     <div class="form-group">
       <label for="loginEmail">電子郵件地址 <span class="req">※</span></label>
-      <input type="email" id="loginEmail" autocomplete="email" placeholder="請輸入電子郵件地址" oninput="validateLoginForm()">
+      <input type="text" id="loginEmail" name="username" maxlength="80" autocomplete="username" placeholder="請輸入電子郵件地址" title="舊會員也可輸入原本的帳號" required oninput="validateLoginForm()">
     </div>
 
     <div class="form-group">
       <label for="loginPassword">密碼 <span class="req">※</span></label>
       <div class="password-wrap">
-        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="請輸入8~20位英數混合密碼" oninput="validateLoginForm()">
+        <input type="password" id="loginPassword" name="password" maxlength="128" required autocomplete="current-password" placeholder="請輸入8~20位英數混合密碼" oninput="validateLoginForm()">
         <button type="button" class="toggle-eye" onclick="togglePassword('loginPassword', this)" aria-label="顯示或隱藏密碼">👁</button>
       </div>
       <div class="link-right">
-        <a href="javascript:void(0)" class="text-link" onclick="alert('已寄出重設密碼信至您的電子郵件')">忘記密碼 / 修改密碼</a>
+        <a href="javascript:void(0)" class="text-link" onclick="alert('目前尚未提供線上重設密碼，請聯絡客服 nocturnegothic925@gmail.com。'); return false;">忘記密碼 / 修改密碼</a>
       </div>
     </div>
 
     <label class="remember">
-      <input type="checkbox" id="rememberMe"> 記住我
+      <input type="checkbox" id="rememberMe" title="只記住登入帳號，不儲存密碼"> 記住我
     </label>
 
-    <button type="button" id="loginSubmitBtn" class="btn primary full-btn" onclick="login()" disabled>登入</button>
+    <button type="submit" id="loginSubmitBtn" class="btn primary full-btn" disabled>登入</button>
+    </form>
 
     <div class="switch-auth">
       <p class="gray-text">尚未註冊成為會員？</p>
@@ -176,22 +182,28 @@
       <div class="ornament" aria-hidden="true"><i></i></div>
     </div>
 
+    
+    <form id="registerForm" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="do" value="register">
+      
+      <input type="hidden" id="regUsername" name="username">
+      <input type="hidden" id="regName" name="name">
     <div class="form-group">
       <label for="regEmail">電子郵件地址 <span class="req">※</span></label>
       <p class="helper-text">*電子郵件地址將作為登入帳號，敬請填寫正確資訊</p>
-      <input type="email" id="regEmail" autocomplete="email" placeholder="請輸入電子郵件地址" oninput="validateRegisterForm()">
+      <input type="email" id="regEmail" name="email" maxlength="80" required autocomplete="email" placeholder="請輸入電子郵件地址" oninput="validateRegisterForm()">
     </div>
 
     <div class="form-group">
       <label for="regPhone">手機號碼 <span class="req">※</span></label>
       <p class="helper-text">*手機一旦綁定無法變更或連結其他電子郵件</p>
-      <input type="tel" id="regPhone" maxlength="10" placeholder="09xxxxxxxx" value="09" oninput="validateRegisterForm()">
+      <input type="tel" id="regPhone" name="tel" maxlength="10" required autocomplete="tel" placeholder="09xxxxxxxx" value="09" oninput="validateRegisterForm()">
     </div>
 
     <div class="form-group">
       <label for="regPassword">密碼 <span class="req">※</span></label>
       <div class="password-wrap">
-        <input type="password" id="regPassword" autocomplete="new-password" placeholder="請輸入8~20位英數混合密碼" oninput="validateRegisterForm()">
+        <input type="password" id="regPassword" name="password" minlength="8" maxlength="20" required autocomplete="new-password" placeholder="請輸入8~20位英數混合密碼" oninput="validateRegisterForm()">
         <button type="button" class="toggle-eye" onclick="togglePassword('regPassword', this)" aria-label="顯示或隱藏密碼">👁</button>
       </div>
     </div>
@@ -199,23 +211,24 @@
     <div class="form-group">
       <label for="regPasswordConfirm">確認密碼 <span class="req">※</span></label>
       <div class="password-wrap">
-        <input type="password" id="regPasswordConfirm" autocomplete="new-password" placeholder="請再次輸入密碼" oninput="validateRegisterForm()">
+        <input type="password" id="regPasswordConfirm" minlength="8" maxlength="20" required autocomplete="new-password" placeholder="請再次輸入密碼" oninput="validateRegisterForm()">
         <button type="button" class="toggle-eye" onclick="togglePassword('regPasswordConfirm', this)" aria-label="顯示或隱藏密碼">👁</button>
       </div>
     </div>
 
     <div class="check-group">
       <label class="check-item">
-        <input type="checkbox" id="subNewsletter" checked>
-        <span>我願意收到電子報，首次訂閱可獲得滿額優惠券</span>
+        <input type="checkbox" id="subNewsletter" disabled>
+        <span>我願意收到電子報（目前尚未開放）</span>
       </label>
       <label class="check-item">
-        <input type="checkbox" id="agreeSync" onchange="validateRegisterForm()">
+        <input type="checkbox" id="agreeSync" required onchange="validateRegisterForm()">
         <span>本人同意會員資料同時登入於網路商店</span>
       </label>
     </div>
 
-    <button type="button" id="regSubmitBtn" class="btn primary full-btn" onclick="register()" disabled>註冊</button>
+    <button type="submit" id="regSubmitBtn" class="btn primary full-btn" disabled>註冊</button>
+    </form>
 
     <div class="switch-auth">
       <p class="gray-text">已經是會員了？</p>
@@ -223,59 +236,6 @@
     </div>
   </div>
 
-  <!-- 登入後的會員中心 -->
-  <div id="memberBox" class="member-box hidden">
-    <div class="top-row">
-      <h1>Hi，<span id="userName"></span></h1>
-      <button type="button" class="btn outline btn-sm" onclick="logout()">登出</button>
-    </div>
-
-    <h3>我的優惠券</h3>
-    <div class="coupon-list">
-      <div class="card">
-        <p><b>新會員折 $150</b>（滿 $1,500 使用）</p>
-        <button type="button" class="btn outline btn-sm full-btn" onclick="copyCode('NOCT150', this)">
-          複製代碼：NOCT150
-        </button>
-      </div>
-      <div class="card">
-        <p><b>免運優惠券</b>（不限金額免運）</p>
-        <button type="button" class="btn outline btn-sm full-btn" onclick="copyCode('DARKSHIP', this)">
-          複製代碼：DARKSHIP
-        </button>
-      </div>
-    </div>
-
-    <h3>購買記錄</h3>
-    <div class="history-container">
-      <table class="history-table">
-        <tr>
-          <th>日期</th>
-          <th>商品</th>
-          <th>尺寸</th>
-          <th>數量</th>
-          <th>小計</th>
-          <th>狀態</th>
-        </tr>
-        <tr>
-          <td colspan="6">目前沒有購買記錄</td>
-        </tr>
-      </table>
-    </div>
-
-    <h3>評論與評分紀錄</h3>
-    <div class="review-list" id="reviewList"></div>
-    <div class="card">
-      <p class="gray-text">目前沒有評論紀錄</p>
-    </div>
-
-    <h3>編輯會員資料</h3>
-    <div class="profile-form">
-      <input type="email" id="email" aria-label="電子信箱" autocomplete="email" placeholder="更新電子信箱">
-      <input type="password" id="newPassword" aria-label="新密碼" autocomplete="new-password" placeholder="輸入新密碼（不修改可留空）">
-      <button type="button" class="btn outline btn-sm" onclick="saveProfile()">更新資料</button>
-    </div>
-  </div>
 </main>
 
   <footer class="site-footer wrap">
@@ -344,11 +304,11 @@
 
   <p id="toast" role="status"></p>
 
+  <script src="../../assets/js/demo.js"></script>
   <script src="../../assets/js/data.js"></script>
   <script src="../../assets/js/common.js"></script>
   <script src="../../assets/js/search.js"></script>
   <script src="../../assets/js/shared.js"></script>
-  <script src="../../assets/js/login.js"></script>
-</body>
-</html>
 
+<script src="../../assets/js/login.js"></script>
+</body></html>

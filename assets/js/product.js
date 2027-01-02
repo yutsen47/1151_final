@@ -46,7 +46,7 @@
   if (size) {
     $('#pd-size-field').hidden = false;
     $('#pd-size-label').textContent = size.label;
-    sizeSelect.disabled = product.tag === '售完';
+    sizeSelect.disabled = Number(product.stock)<=0;
     sizeSelect.required = true;
     sizeSelect.add(new Option('請選擇' + size.label, ''));
     size.options.forEach(value => sizeSelect.add(new Option(value, value)));
@@ -54,7 +54,7 @@
 
   /*數量、購物車*/
   const qtyInput = $('#pd-qty');
-  const setQty = (n) => (qtyInput.value = Math.min(99, Math.max(1, Math.floor(n) || 1)));
+  const setQty = (n) => (qtyInput.value = Math.min(Math.max(1, Number(product.stock)),99, Math.max(1, Math.floor(n) || 1)));
 
   $('#qty-minus').addEventListener('click', () => setQty(Number(qtyInput.value) - 1));
   $('#qty-plus').addEventListener('click', () => setQty(Number(qtyInput.value) + 1));
@@ -65,16 +65,8 @@
   });
 
   //*評價*/
-  const reviewKey = 'reviews_' + product.id;
   let picked = 0;
-
-  const todayStr = () => {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  };
+  const entries = () => demo.get('reviews', []);
 
   const starsHTML = (score) =>
     [1, 2, 3, 4, 5].map((i) => {
@@ -83,7 +75,7 @@
     }).join('');
 
   function renderReviews() {
-    const reviews = [...store.get(reviewKey, []), ...(product.reviews || [])];
+    const reviews = [...entries().filter(r => r.product === product.id), ...(product.reviews || [])];
     const count = reviews.length;
     const avg = count ? reviews.reduce((s, r) => s + r.stars, 0) / count : 0;
     const score = count ? avg.toFixed(1) : '0.0';
@@ -125,31 +117,40 @@
   }
   pickStars.forEach((s) =>
     s.addEventListener('click', () => {
+      
       picked = Number(s.dataset.v);
       paintPicker();
     })
   );
 
-  $('#pd-review-submit').addEventListener('click', () => {
-    const author = $('#pd-review-author').value.trim();
-    const text = $('#pd-review-text').value.trim();
-    if (!picked || !author || !text) {
+  const submitReview = $('#pd-review-submit');
+  const authorInput = $('#pd-review-author');
+  const textInput = $('#pd-review-text');
+  submitReview.addEventListener('click', async () => {
+    
+    const author = authorInput.value.trim();
+    const text = textInput.value.trim();
+    if (!Number.isInteger(picked) || picked < 1 || picked > 5 || !author || !text) {
       showToast('請選星等並填寫暱稱與心得', true);
       return;
     }
-    store.set(reviewKey, [{ author, text, stars: picked, date: todayStr() }, ...store.get(reviewKey, [])]);
-    $('#pd-review-author').value = '';
-    $('#pd-review-text').value = '';
+    if (author.length > 20 || text.length > 300) {
+      showToast('暱稱最多20字，心得最多300字', true);
+      return;
+    }
+    const item = {product:product.id, name:product.name, author, text, stars:picked,
+      date:demo.date(), owner:demo.member()?.id};
+    demo.set('reviews', [item, ...entries()]);
+    authorInput.value = textInput.value = '';
     picked = 0;
     paintPicker();
     renderReviews();
     showToast('評價已送出');
   });
-
   renderReviews();
 
   /*庫存與同類商品*/
-  const soldOut = product.tag === '售完';
+  const soldOut = Number(product.stock)<=0;
   $('#pd-stock').textContent = soldOut ? '已售完' : `庫存數量：${product.stock} 件`;
   $('#pd-add-cart').disabled = soldOut;
 

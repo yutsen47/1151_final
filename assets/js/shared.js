@@ -5,11 +5,11 @@ const $ = (sel) => document.querySelector(sel);
 
 const store = {
   get(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    try { return JSON.parse(localStorage.getItem('nocturne.front.'+key)) ?? fallback; }
     catch { return fallback; }
   },
   set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    try { localStorage.setItem("nocturne.front."+key, JSON.stringify(value)); } catch {}
   },
 };
 
@@ -55,7 +55,7 @@ function showToast(message, isError = false) {
 }
 
 /*購物車*/
-const getCart = () => store.get('cart', []);
+const getCart = () => {const v=store.get('cart', []);return Array.isArray(v)?v.filter(i=>i&&Number.isInteger(Number(i.qty))&&Number(i.qty)>0).map(i=>({...i,id:findProduct(i.id)?.id??i.id,qty:Number(i.qty)})):[];};
 
 function saveCart(cart) {
   store.set('cart', cart);
@@ -78,8 +78,9 @@ function cartSizeLine(product, size) {
 
 function addToCart(id, qty = 1, size = '') {
   const product = findProduct(id);
-  if (!product) return;
+  if (!product || Number(product.stock)<=0) return showToast('商品已售完',true);
   const cart = getCart();
+  if(cart.filter(i=>i.id===product.id).reduce((n,i)=>n+i.qty,0)+qty>Math.min(99,Number(product.stock)))return showToast('商品庫存不足',true);
   const item = cart.find((i) => i.id === product.id && (i.size || '') === size);
   if (item) item.qty += qty;
   else if (size) cart.push({ id: product.id, qty, size });
@@ -89,7 +90,10 @@ function addToCart(id, qty = 1, size = '') {
 }
 
 function changeQty(id, diff, size = '') {
-  const cart = getCart()
+  const existing=getCart();
+  const product=findProduct(id);
+  if(diff>0&&(!product||existing.filter(i=>i.id===id).reduce((n,i)=>n+i.qty,0)+diff>Math.min(99,Number(product.stock))))return showToast('商品庫存不足',true);
+  const cart = existing
     .map((i) => (i.id === id && (i.size || '') === size ? { ...i, qty: isProductPage ? i.qty + diff : Math.min(99, i.qty + diff) } : i))
     .filter((i) => i.qty > 0);
   saveCart(cart);
@@ -102,9 +106,10 @@ function renderCart() {
 
   const badge = $('#cart-count');
   const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+  if(!badge)return;
   badge.textContent = totalQty;
   badge.hidden = !totalQty;
-  $('#cart-btn').setAttribute('aria-label', totalQty ? '購物車，' + totalQty + ' 件' : '購物車');
+  $('#cart-btn')?.setAttribute('aria-label', totalQty ? '購物車，' + totalQty + ' 件' : '購物車');
 
   const body = $('#drawer-body');
   if (!body || (!isProductPage && !$('#cart-drawer').open)) return;
@@ -181,6 +186,7 @@ function openCart() {
 }
 
 function initCart() {
+  if (!$('#cart-btn')) return;
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="cart-drawer" aria-labelledby="drawer-title">
       <div class="drawer-header">
@@ -219,13 +225,9 @@ function initCart() {
 
 /*登入*/
 function updateMemberLabel() {
-  let current = "";
-  try {
-    current = localStorage.getItem("currentUser");
-  } catch {}
-  const label = current ? "會員中心" : "會員登入";
-  document.getElementById("member-label").textContent = label;
-  document.querySelector(".member-link").setAttribute("aria-label", label);
+  const label = demo.member() ? "會員中心" : "會員登入";
+  if(document.getElementById("member-label")) document.getElementById("member-label").textContent=label;
+  document.querySelector(".member-link")?.setAttribute("aria-label",label);
 }
 
 updateMemberLabel();
@@ -239,23 +241,28 @@ function createCard(product) {
   const card = document.createElement('div');
   card.className = 'card';
   card.innerHTML = `
-    <a class="card-img" href="product_d.html?id=${product.id}">
-      <img src="${product.img}" alt="${product.name}">
+    <a class="card-img" href="${new URL('pages/products/product_d.html?id='+product.id,siteRoot)}">
+      <img src="${product.img}" alt="${escapeHTML(product.name)}">
     </a>
     <div class="card-body">
-      <div class="card-name">${product.name}</div>
+      <div class="card-name">${escapeHTML(product.name)}</div>
       <div class="card-footer">
-        <span class="price">${product.price}</span>
+        <span class="price">${escapeHTML(product.price)}</span>
         <div class="card-actions">
           <button class="add-cart-btn">加入購物車</button>
         </div>
       </div>
     </div>`;
 
-  card.querySelector('.add-cart-btn').addEventListener('click', () => addToCart(product.id));
+  const button=card.querySelector('.add-cart-btn');
+  if(product.stock<=0){button.disabled=true;button.textContent='已售完';}
+  button.addEventListener('click', () => {if(['rings','necklaces'].includes(product.catId||CATEGORIES.find(c=>c.subs.some(s=>s.products.includes(product)))?.id)){location.href=new URL('pages/products/product_d.html?id='+product.id,siteRoot);return;}addToCart(product.id);});
   return card;
 }
 
 // 兩個商品頁都在頁尾載入這支程式，按鈕已經存在。
 if (isProductPage) initProductCart();
 else initCart();
+
+// 返回快取頁面時重新載入，讓庫存與登入狀態保持最新。
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});

@@ -1,4 +1,8 @@
 (function () {
+  if ($('#submitOrderBtn') && !demo.member()) {
+    location.replace('../member/member.html?next=checkout#loginBox');
+    return;
+  }
   const formatPrice = (n) => 'NT$' + Number(n || 0).toLocaleString('zh-TW');
 
   function renderCartTable() {
@@ -8,7 +12,7 @@
 
     const items = getCart()
       .map((item, cartIndex) => ({ ...item, cartIndex, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
-      .filter((item) => item.product);
+      ;
 
     if (!items.length) {
       tbody.innerHTML = '<tr><td colspan="5">購物車目前沒有商品</td></tr>';
@@ -19,6 +23,7 @@
     let total = 0;
     tbody.innerHTML = items.map((item) => {
       const cartIndex = item.cartIndex;
+      if(!item.product)return '<tr><td colspan="4">此商品已下架</td><td><button type="button" data-action="remove" data-index="'+cartIndex+'">移除</button></td></tr>';
       const price = toNumber(item.product.price);
       const subtotal = price * item.qty;
       total += subtotal;
@@ -57,7 +62,9 @@
       if (!cart[index]) return;
 
       if (button.dataset.action === 'inc') {
-        cart[index].qty = Math.min(99, (Number(cart[index].qty) || 1) + 1);
+        const product=findProduct(cart[index].id);
+        if(!product || cart.filter(i=>i.id===product.id).reduce((n,i)=>n+i.qty,0)>=Math.min(99,Number(product.stock)))return showToast('商品庫存不足',true);
+        cart[index].qty += 1;
       } else if (button.dataset.action === 'dec') {
         cart[index].qty = (Number(cart[index].qty) || 1) - 1;
         if (cart[index].qty <= 0) cart.splice(index, 1);
@@ -75,12 +82,12 @@
     if (!orderList || !checkoutTotal) return;
 
     const items = getCart()
-      .map((item, cartIndex) => ({ ...item, cartIndex, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }))
-      .filter((item) => item.product);
+      .map((item, cartIndex) => ({ ...item, cartIndex, qty: Math.max(1, Number(item.qty) || 1), product: findProduct(item.id) }));
 
     let total = 0;
     orderList.innerHTML = items.length
       ? items.map((item) => {
+          if(!item.product)return '<li>此商品已下架，請返回購物車移除。</li>';
           const price = toNumber(item.product.price);
           const subtotal = price * item.qty;
           total += subtotal;
@@ -94,28 +101,29 @@
     const button = $('#submitOrderBtn');
     if (!button) return;
 
-    button.addEventListener('click', () => {
-      const name = $('#name')?.value.trim();
-      const phone = $('#phone')?.value.trim();
-      const address = $('#address')?.value.trim();
+    button.addEventListener('click', async () => {
+      const name = $('#name')?.value.trim(), phone = $('#phone')?.value.trim(), address = $('#address')?.value.trim();
+      const items = getCart();
 
-      if (!getCart().length) {
-        alert('購物車是空的，請先加入商品。');
-        return;
+      if (!items.length) return alert('購物車是空的，請先加入商品。');
+      if (!name || !phone || !address) return alert('請填寫姓名、電話和收件地址。');
+      const details = [];
+      for (const item of items) {
+        const p = findProduct(item.id);
+        if (!p || items.filter(i => i.id === p.id).reduce((n,i) => n+i.qty,0) > p.stock) return alert('商品已下架或庫存不足。');
+        details.push({id:p.id,name:p.name,size:item.size || '',qty:item.qty,price:toNumber(p.price)});
       }
-      if (!name || !phone || !address) {
-        alert('請填寫姓名、電話和收件地址。');
-        return;
-      }
-
-      saveCart([]);
-
-      const cartBody = $('#cartBody');
-      if (cartBody) cartBody.innerHTML = '';
-      alert('訂單已送出，購物車已清空。');
+      const orders = demo.get('orders',[]);
+      const order = {
+        id:orders.length+1, owner:demo.member().id, receiver:name,
+        payment:{transfer:'銀行轉帳',cod:'貨到付款',card:'信用卡（展示）'}[$('#paymentMethod').value], date:demo.date(),
+        items:details, total:details.reduce((sum,i) => sum+i.price*i.qty,0)
+      };
+      demo.set('orders',[order,...orders]);
+      store.set('cart',[]);
+      location.href = 'order_done.html?id='+order.id;
     });
   }
-
   document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('cartchange', () => {
       renderCartTable();

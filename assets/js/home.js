@@ -1,3 +1,5 @@
+
+
 // 品名和連結從同一張卡片取得，輪播時同步切換。
 function setupAd() {
   const cards = document.querySelectorAll("#arrivals .product-card");
@@ -10,7 +12,7 @@ function setupAd() {
   function updateAd() {
     const card = cards[order[current]];
     adName.textContent = card.querySelector("h3").textContent;
-    adName.setAttribute("href", card.getAttribute("href"));
+    if(card.hasAttribute("href")) adName.setAttribute("href", card.getAttribute("href")); else adName.removeAttribute("href");
   }
 /* 我問ai怎麼做按鈕，他告訴我這個方法。 */
   function updateControl() {
@@ -29,6 +31,16 @@ function setupAd() {
     updateAd();
   }, 5500);
 }
+const visits = store.get('visits', 0) + 1;
+store.set('visits', visits);
+document.getElementById('view-count').textContent = visits.toLocaleString('zh-TW');
+document.querySelectorAll('#arrivals .product-card').forEach(card=>{
+  const product=findProduct(card.dataset.id);
+  if(!product){card.querySelector('.price').textContent='暫未上架';card.removeAttribute('href');return;}
+  card.querySelector('h3').textContent=product.name;
+  card.querySelector('.price').textContent=product.price+(product.stock<=0?'（售完）':'');
+  const img=card.querySelector('img');if(img){img.src=product.img;img.alt=product.name;}
+});
 setupAd();
 setupSlider();
 
@@ -84,16 +96,4 @@ subscribe.addEventListener("submit", event => {
   message.textContent = "目前為展示頁，尚未送出訂閱。";
 });
 
-async function showHomeViews() {
-  const counter = document.getElementById("view-count");
-  const scope = document.getElementById("view-scope");
-  if (!counter) return;
-  if (scope) scope.textContent = "";  
 
-  const count = counter.dataset.count.trim();
-  if (count !== "") {
-    counter.textContent = /^\d+$/.test(count) ? Number(count).toLocaleString("zh-TW") : "-";
-    return;
-  }
-}
-  showHomeViews();

@@ -35,8 +35,8 @@ function setupProductSearch() {
   // 初次開啟才建立商品列。
   function buildList() {
     for (const product of products) {
-      const type = product.code.slice(0, -2);
-      const group = groups[type];
+      const type = product.categoryCode || product.code.match(/^[A-Z]+/)?.[0];
+      const group = groups[type] || CATEGORIES[0];
       const row = template.content.querySelector("li").cloneNode(true);
       const tag = product.tag || "";
       const material = product.spec ? product.desc + " · " + product.spec : product.desc;

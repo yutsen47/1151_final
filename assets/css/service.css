@@ -1,0 +1,220 @@
+/* 新增頁面共用 style.css 的色票、按鈕與標題，以及 font.css 的 --font-main。 */
+.nocturne .service-page {
+  font-family: var(--font-main);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.service-page .service-bar {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--line);
+}
+.service-page .bar-inner {
+  width: min(1320px, 100% - 2 * var(--gutter));
+  min-height: var(--nav-height);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding-block: 8px;
+}
+.service-page .bar-inner .logo { flex: 0 0 48px; }
+.service-page .bar-links, .service-page nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 2.1vw, 36px);
+}
+.service-page .bar-links { justify-content: flex-end; }
+.service-page .bar-links a {
+  padding-block: 6px;
+  font-size: .94rem;
+  letter-spacing: .065em;
+  transition: color .2s;
+}
+.service-page .bar-links a:hover { color: var(--rose); }
+.service-page main {
+  width: min(1280px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: clamp(40px, 5vw, 76px) clamp(64px, 8vw, 120px);
+}
+.service-page .narrow { max-width: 780px; }
+.service-page section, .service-page .login-panel {
+  margin-inline: auto;
+  padding: clamp(20px, 3.5vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-width: 0;
+}
+.service-page section + section { margin-top: 28px; }
+.service-page section h2 {
+  font-size: 1.3rem;
+  letter-spacing: .1em;
+  padding-left: 14px;
+  border-left: 2px solid var(--wine);
+  margin-bottom: 22px;
+}
+.service-page section h3 {
+  font-size: 1.05rem;
+  letter-spacing: .08em;
+  margin: 22px 0 12px;
+}
+.service-page label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  letter-spacing: .06em;
+  font-size: .94rem;
+}
+.service-page :is(input:not([type="hidden"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: #141317;
+  color: var(--paper);
+  border: 1px solid #544f55;
+  border-radius: 3px;
+  padding: 10px 14px;
+  font: 400 1rem/1.55 var(--font-main);
+  letter-spacing: .035em;
+  transition: border-color .2s;
+}
+.service-page :is(input,textarea,select):focus { border-color: var(--rose); }
+.service-page :is(input,textarea)::placeholder { color: #aaa4a7; }
+.service-page textarea { min-height: 120px; resize: vertical; }
+.service-page section form, .service-page .login-panel form { display: grid; gap: 18px; }
+.service-page .btn { justify-self: start; }
+.service-page .btn:disabled { opacity: .45; cursor: not-allowed; }
+.service-page .notice {
+  margin-bottom: 22px;
+  padding: 12px 16px;
+  background: rgb(129 33 48 / 16%);
+  border-left: 2px solid var(--wine);
+  color: var(--rose);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.service-page .muted, .service-page small { color: var(--muted); font-size: .875rem; }
+.service-page .table-scroll { overflow-x: auto; max-width: 100%; }
+.service-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.service-page th, .service-page td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.service-page th {
+  color: var(--muted);
+  background: var(--ink);
+  font-weight: 400;
+  font-size: .875rem;
+  white-space: nowrap;
+  letter-spacing: .075em;
+}
+.service-page td { overflow-wrap: anywhere; }
+.service-page td[colspan] { color: var(--muted); text-align: center; padding: 24px; }
+.service-page tbody tr:hover { background-color: rgb(237 186 196 / 3%); }
+.service-page .status { color: var(--rose); white-space: nowrap; }
+
+/* 管理員登入與會員登入共用玫瑰背景、卡片寬度和欄位間距。 */
+.nocturne .admin-login {
+  background: var(--ink) url("../image/BG03.png") center var(--nav-height) / 100% auto repeat-y;
+  display: flex;
+  flex-direction: column;
+}
+.admin-login main { flex: 1; display: grid; align-items: center; }
+.admin-login .login-panel {
+  width: min(440px, 100%);
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px);
+  background: rgb(19 18 22 / 92%);
+  box-shadow: 0 15px 40px rgb(0 0 0 / 70%);
+}
+.admin-login .page-heading { margin-bottom: 32px; }
+.admin-login .section-title { font-size: 1.75rem; letter-spacing: .08em; }
+.admin-login .kicker { font-size: .78rem; }
+.admin-login .btn { width: 100%; margin-top: 6px; }
+
+/* 後台資料表：長欄位只在表格內橫向捲動。 */
+.admin-dashboard .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+.admin-dashboard .wide { grid-column: 1 / -1; }
+.admin-dashboard summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rose);
+  padding: 5px 0;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.admin-dashboard summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+  transition: transform .2s;
+}
+.admin-dashboard details[open] > summary::before { transform: rotate(45deg); }
+.admin-dashboard summary:hover { color: var(--paper); }
+.admin-dashboard details form { margin-block: 14px; }
+.admin-dashboard td details[open] { min-width: min(320px, 68vw); }
+.admin-dashboard td > form { margin-top: 8px; }
+.admin-dashboard .btn { min-height: 40px; padding: 7px 16px; font-size: .9rem; white-space: nowrap; }
+.admin-dashboard td p { margin-bottom: 8px; }
+.admin-dashboard table { min-width: 720px; }
+.admin-dashboard #orders table, .admin-dashboard #members table, .admin-dashboard #reviews table { min-width: 970px; }
+.admin-dashboard #messages table { min-width: 510px; }
+.admin-dashboard #products td:nth-child(2), .admin-dashboard #reviews td:nth-child(2) { min-width: 10em; }
+.admin-dashboard #reviews td:nth-child(6), .admin-dashboard #messages td:nth-child(2) { min-width: 14em; white-space: pre-wrap; }
+.admin-dashboard #reviews td:nth-child(5), .admin-dashboard td:last-child { white-space: nowrap; }
+.admin-dashboard td details p { white-space: normal; }
+.admin-dashboard #products td:last-child { width: 1%; }
+.admin-dashboard td[colspan] { white-space: normal; }
+
+/* 留言與訂單明細 */
+.message-board article { padding-block: 18px; overflow-wrap: anywhere; }
+.message-board article:first-of-type { padding-top: 0; }
+.message-board article strong { font-weight: 400; color: var(--rose); letter-spacing: .05em; }
+.message-board article p { margin-top: 8px; white-space: pre-wrap; }
+.message-board hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+.message-board hr:last-child { display: none; }
+.order-details section > p { overflow-wrap: anywhere; margin-block: 6px; }
+.order-details section h2 { margin-block: 24px; color: var(--rose); }
+.order-details table { min-width: 450px; }
+.order-details :is(td, th):nth-last-child(-n+2) { text-align: right; }
+.order-details .table-scroll + p { margin-top: 22px; }
+.order-details .actions { display: flex; justify-content: center; margin-top: 28px; }
+.order-details main > p:not(.notice) { text-align: center; }
+
+@media (max-width: 1050px) {
+  .admin-dashboard .bar-inner { flex-wrap: wrap; gap: 8px 16px; }
+  .admin-dashboard .bar-links { display: contents; }
+  .admin-dashboard nav {
+    width: 100%;
+    order: 1;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+  }
+}
+@media (max-width: 600px) {
+  .service-page .bar-inner { gap: 6px 14px; }
+  .service-page .bar-links a { font-size: .875rem; }
+  .service-page th, .service-page td { padding: 11px 10px; }
+  .service-page section { padding: 18px 16px; }
+  .admin-dashboard .section-title { font-size: 1.8rem; }
+  .message-board .btn, .order-details .btn { width: 100%; }
+}
