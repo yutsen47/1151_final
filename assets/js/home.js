@@ -95,5 +95,5 @@ async function showHomeViews() {
     counter.textContent = /^\d+$/.test(count) ? Number(count).toLocaleString("zh-TW") : "-";
     return;
   }
-
+}
   showHomeViews();
